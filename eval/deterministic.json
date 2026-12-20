@@ -1,0 +1,199 @@
+{
+  "config": {
+    "lowercase": true,
+    "include_numbers": false,
+    "hyphen_handling": "split",
+    "stopwords_enabled": false
+  },
+  "target_file": "sample_data/climate.txt",
+  "reference_file": "sample_data/city.txt",
+  "statistics": {
+    "total_characters": 1782,
+    "total_tokens": 288,
+    "unique_word_types": 151,
+    "type_token_ratio": 0.524306
+  },
+  "top_frequency": [
+    {
+      "rank": 1,
+      "word": "the",
+      "frequency": 23,
+      "relative_frequency": 0.0798611111111111
+    },
+    {
+      "rank": 2,
+      "word": "climate",
+      "frequency": 15,
+      "relative_frequency": 0.052083333333333336
+    },
+    {
+      "rank": 3,
+      "word": "a",
+      "frequency": 12,
+      "relative_frequency": 0.041666666666666664
+    },
+    {
+      "rank": 4,
+      "word": "energy",
+      "frequency": 12,
+      "relative_frequency": 0.041666666666666664
+    },
+    {
+      "rank": 5,
+      "word": "carbon",
+      "frequency": 8,
+      "relative_frequency": 0.027777777777777776
+    }
+  ],
+  "kwic_count": 15,
+  "kwic_sample": [
+    {
+      "match_index": 1,
+      "token_position": 1,
+      "left_context": "",
+      "keyword": "climate",
+      "right_context": "and energy in the coastal"
+    },
+    {
+      "match_index": 2,
+      "token_position": 10,
+      "left_context": "the coastal cities the new",
+      "keyword": "climate",
+      "right_context": "plan connects energy policy with"
+    },
+    {
+      "match_index": 3,
+      "token_position": 23,
+      "left_context": "a city official said the",
+      "keyword": "climate",
+      "right_context": "team would publish a carbon"
+    }
+  ],
+  "top_bigrams": [
+    {
+      "n": 2,
+      "n-gram": "the climate",
+      "frequency": 5
+    },
+    {
+      "n": 2,
+      "n-gram": "carbon emissions",
+      "frequency": 3
+    },
+    {
+      "n": 2,
+      "n-gram": "emissions from",
+      "frequency": 3
+    },
+    {
+      "n": 2,
+      "n-gram": "the city",
+      "frequency": 3
+    },
+    {
+      "n": 2,
+      "n-gram": "a public",
+      "frequency": 2
+    }
+  ],
+  "top_collocates": [
+    {
+      "Collocate": "the",
+      "FreqLR": 14,
+      "FreqL": 10,
+      "FreqR": 4,
+      "CorpusFreq": 23,
+      "MI": 3.546827371834385,
+      "TScore": 3.4215006907330165,
+      "LogDice": 13.559427408614019
+    },
+    {
+      "Collocate": "a",
+      "FreqLR": 9,
+      "FreqL": 5,
+      "FreqR": 4,
+      "CorpusFreq": 12,
+      "MI": 3.84799690655495,
+      "TScore": 2.7916666666666665,
+      "LogDice": 13.415037499278844
+    },
+    {
+      "Collocate": "coastal",
+      "FreqLR": 4,
+      "FreqL": 2,
+      "FreqR": 2,
+      "CorpusFreq": 2,
+      "MI": 5.2630344058337934,
+      "TScore": 1.9479166666666667,
+      "LogDice": 12.912537158749661
+    },
+    {
+      "Collocate": "residents",
+      "FreqLR": 3,
+      "FreqL": 2,
+      "FreqR": 1,
+      "CorpusFreq": 2,
+      "MI": 4.8479969065549495,
+      "TScore": 1.6719101545282915,
+      "LogDice": 12.497499659470817
+    },
+    {
+      "Collocate": "plan",
+      "FreqLR": 3,
+      "FreqL": 1,
+      "FreqR": 2,
+      "CorpusFreq": 3,
+      "MI": 4.2630344058337934,
+      "TScore": 1.6418398280079984,
+      "LogDice": 12.415037499278844
+    }
+  ],
+  "top_keywords": [
+    {
+      "word": "climate",
+      "target": 15,
+      "reference": 1,
+      "target_pmw": 52083.333333333336,
+      "ref_pmw": 6622.516556291391,
+      "G2": 7.510729251695318
+    },
+    {
+      "word": "carbon",
+      "target": 8,
+      "reference": 0,
+      "target_pmw": 27777.777777777777,
+      "ref_pmw": 0.0,
+      "G2": 6.822252227044801
+    },
+    {
+      "word": "energy",
+      "target": 12,
+      "reference": 1,
+      "target_pmw": 41666.666666666664,
+      "ref_pmw": 6622.516556291391,
+      "G2": 5.325356787740365
+    },
+    {
+      "word": "emissions",
+      "target": 6,
+      "reference": 0,
+      "target_pmw": 20833.333333333332,
+      "ref_pmw": 0.0,
+      "G2": 5.10196368063546
+    },
+    {
+      "word": "power",
+      "target": 5,
+      "reference": 0,
+      "target_pmw": 17361.11111111111,
+      "ref_pmw": 0.0,
+      "G2": 4.245536588616663
+    }
+  ],
+  "data_integrity": {
+    "raw_characters_preserved": 1782,
+    "base_tokens_from_text": 288
+  },
+  "reproducibility_sha256": "ed18ad12ee25a14f3e0e44f00174d80b9a6c8e603d7179a324ec70c8f24ed88f",
+  "reproducible": true
+}

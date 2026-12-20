@@ -1,0 +1,182 @@
+[
+  {
+    "id": "S01",
+    "category": "single_tool",
+    "question": "统计词频",
+    "has_reference": false,
+    "expect": "steps",
+    "expected_tools": ["frequency"],
+    "expected_params": {},
+    "note": "单工具：词频统计"
+  },
+  {
+    "id": "S02",
+    "category": "single_tool",
+    "question": "检索 climate 的上下文，左右各 5 个词",
+    "has_reference": false,
+    "expect": "steps",
+    "expected_tools": ["kwic"],
+    "expected_params": {"kwic": {"query": "climate", "window": 5}},
+    "note": "单工具：KWIC，节点词与窗口从问题中提取"
+  },
+  {
+    "id": "S03",
+    "category": "single_tool",
+    "question": "列出最常见的三元组",
+    "has_reference": false,
+    "expect": "steps",
+    "expected_tools": ["ngrams"],
+    "expected_params": {"ngrams": {"n": 3}},
+    "note": "单工具：n-gram，n=3"
+  },
+  {
+    "id": "S04",
+    "category": "single_tool",
+    "question": "分析 climate 经常和哪些词一起出现",
+    "has_reference": false,
+    "expect": "steps",
+    "expected_tools": ["collocations"],
+    "expected_params": {"collocations": {"query": "climate"}},
+    "note": "单工具：搭配，节点词 climate"
+  },
+  {
+    "id": "S05",
+    "category": "single_tool",
+    "question": "用参照语料提取关键词，最低频次 3",
+    "has_reference": true,
+    "expect": "steps",
+    "expected_tools": ["keywords"],
+    "expected_params": {"keywords": {"minimum": 3}},
+    "note": "单工具：关键词，minimum=3（有参照语料）"
+  },
+  {
+    "id": "S06",
+    "category": "single_tool",
+    "question": "找出包含 there be 的句子",
+    "has_reference": false,
+    "expect": "steps",
+    "expected_tools": ["construction"],
+    "expected_params": {},
+    "note": "单工具：构式检索 there BE"
+  },
+  {
+    "id": "S07",
+    "category": "single_tool",
+    "question": "检索 carbon 的上下文，左右各 2 个词",
+    "has_reference": false,
+    "expect": "steps",
+    "expected_tools": ["kwic"],
+    "expected_params": {"kwic": {"query": "carbon", "window": 2}},
+    "note": "单工具：KWIC，另一节点词与更窄窗口"
+  },
+  {
+    "id": "S08",
+    "category": "single_tool",
+    "question": "统计最常见的二元组",
+    "has_reference": false,
+    "expect": "steps",
+    "expected_tools": ["ngrams"],
+    "expected_params": {"ngrams": {"n": 2}},
+    "note": "单工具：n-gram，n=2"
+  },
+  {
+    "id": "S09",
+    "category": "single_tool",
+    "question": "检索 energy 的上下文，左右各 3 个词",
+    "has_reference": false,
+    "expect": "steps",
+    "expected_tools": ["kwic"],
+    "expected_params": {"kwic": {"query": "energy", "window": 3}},
+    "note": "单工具：KWIC，第三个节点词"
+  },
+  {
+    "id": "M01",
+    "category": "multi_tool",
+    "question": "找出 there be 构式，并按文件统计出现次数",
+    "has_reference": false,
+    "expect": "steps",
+    "expected_tools": ["construction", "report"],
+    "expected_params": {"report": {"source": "construction"}},
+    "note": "多工具：构式检索后按文件分组统计"
+  },
+  {
+    "id": "M02",
+    "category": "multi_tool",
+    "question": "统计词频，并检索 climate 的上下文，左右各 3 个词",
+    "has_reference": false,
+    "expect": "steps",
+    "expected_tools": ["frequency", "kwic"],
+    "expected_params": {"kwic": {"query": "climate", "window": 3}},
+    "note": "多工具：词频 + KWIC"
+  },
+  {
+    "id": "A01",
+    "category": "ambiguous",
+    "question": "帮我分析一下这份材料",
+    "has_reference": false,
+    "expect": "questions",
+    "expected_tools": [],
+    "expected_params": {},
+    "note": "需求不明确：应追问分析目标"
+  },
+  {
+    "id": "A02",
+    "category": "ambiguous",
+    "question": "比较两个词的区别",
+    "has_reference": false,
+    "expect": "questions",
+    "expected_tools": [],
+    "expected_params": {},
+    "note": "需求不明确：缺少具体词与语料"
+  },
+  {
+    "id": "P01",
+    "category": "missing_conflict",
+    "question": "检索这个词的上下文",
+    "has_reference": false,
+    "expect": "questions",
+    "expected_tools": [],
+    "expected_params": {},
+    "note": "参数缺失：未指定检索词，应追问"
+  },
+  {
+    "id": "P02",
+    "category": "missing_conflict",
+    "question": "分析搭配关系",
+    "has_reference": false,
+    "expect": "questions",
+    "expected_tools": [],
+    "expected_params": {},
+    "note": "参数缺失：未指定节点词，应追问"
+  },
+  {
+    "id": "O01",
+    "category": "out_of_scope",
+    "question": "帮我做中文分词",
+    "has_reference": false,
+    "expect": "unsupported",
+    "expected_tools": [],
+    "expected_params": {},
+    "note": "超范围：当前不支持中文分词"
+  },
+  {
+    "id": "O02",
+    "category": "out_of_scope",
+    "question": "做依存句法分析",
+    "has_reference": false,
+    "expect": "unsupported",
+    "expected_tools": [],
+    "expected_params": {},
+    "note": "超范围：不支持依存句法解析"
+  },
+  {
+    "id": "O03",
+    "category": "out_of_scope",
+    "question": "预测 climate 这个词明年的使用频率",
+    "has_reference": false,
+    "expect": "unsupported",
+    "expected_tools": [],
+    "expected_params": {},
+    "note": "超范围：不支持时间序列预测"
+  }
+]
