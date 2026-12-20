@@ -29,15 +29,16 @@ def ngram_table(
 
     # Generate windows from the complete positional stream first. Filtering a
     # stopword before this step would create adjacency that is absent in text.
-    tokens = base_tokens(text, config)
     counts: Counter[str] = Counter()
-    for index in range(len(tokens) - n + 1):
-        window = tokens[index : index + n]
-        if config.stopwords_enabled and any(
-            normalize_token(token) in config.stopword_set for token in window
-        ):
-            continue
-        counts[" ".join(window)] += 1
+    for document in text.split("\f"):
+        tokens = base_tokens(document, config)
+        for index in range(len(tokens) - n + 1):
+            window = tokens[index : index + n]
+            if config.stopwords_enabled and any(
+                normalize_token(token) in config.stopword_set for token in window
+            ):
+                continue
+            counts[" ".join(window)] += 1
     ordered = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
     rows = [
         {"n": n, "n-gram": ngram, "frequency": frequency}

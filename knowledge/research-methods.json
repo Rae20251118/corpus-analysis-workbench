@@ -1,0 +1,161 @@
+[
+  {
+    "id": "learner-ud",
+    "title": "学习者英语的原句和改写句怎样配对",
+    "en": "Pairing original and corrected learner sentences",
+    "paper": "P16-1070",
+    "locator": "摘要及树库说明",
+    "tags": "学习者句法 学习者树库 学习者英语 改写句 改正句 错误修订 tle fce learner english dependency treebank corrected sentences",
+    "text": "学习者英语树库 TLE 将学习者原句和纠正版本联系起来，并提供词性与依存分析。研究纠错前后的结构变化时先保留配对编号，分别标注两版是否出现目标结构，再汇总从无到有、从有到无和保持不变的情况。不要将同一句的两个版本当作两名独立学习者。"
+  },
+  {
+    "id": "error-denominator",
+    "title": "错误率与错误构成比用什么分母",
+    "en": "Error rates and the composition of errors",
+    "paper": "2022.gem-1.26",
+    "locator": "摘要及计分方法",
+    "tags": "错误构成 错误率 偏误率 错误占比 分母 错误标注 偏误分析 error annotation scores agreement normalized counts",
+    "text": "同一类错误可以按全文词数计算密度，也可以按全部错误数计算构成比。前者回答写作中出现得多不多，后者回答这类问题在错误中占多少。论文研究的是机器翻译错误标注，迁移到学习者文本时另需界定哪些位置原本有机会犯错。分母为零时记为不适用。"
+  },
+  {
+    "id": "usage-shift",
+    "title": "词频变化与词义变化怎样区分",
+    "en": "Distinguishing frequency changes from changes of use",
+    "paper": "2020.acl-main.365",
+    "locator": "摘要及用法聚类方法",
+    "tags": "历时语义 词义变化 语义演变 语义漂移 语义变化 词义演变 使用类型 lexical semantic change usage clusters contextualised representations",
+    "text": "先划分时段，尽量匹配体裁和来源。对每个时段抽取目标词的上下文，观察能否稳定划分出不同用法，再比较各类用法占比。检索次数上升本身不能证明新义出现。自动形成的语境簇需要回到原句核查，尤其要留意专名和主题变化。"
+  },
+  {
+    "id": "behavior-checks",
+    "title": "怎样为自动检索设计正例、反例和边界测试",
+    "en": "Behavioral tests for corpus searches",
+    "paper": "2020.acl-main.442",
+    "locator": "摘要和 CheckList 测试类型",
+    "tags": "边界测试 反例 正例 最小对立 测试集 检索验证 规则验证 行为测试 checklist behavioral testing invariance minimal functionality",
+    "text": "先写一个明确应命中的句子和一个只改动关键条件的反例。再做两类检查，分别改变无关信息和改变决定是否命中的信息，观察输出是否按预期变化。另从真实资料中独立抽样检验漏检与误检。自动生成的测试只能发现部分实现错误。"
+  },
+  {
+    "id": "sense-distribution",
+    "title": "如何比较各时期词义占比",
+    "en": "Comparing sense distributions over time",
+    "paper": "2023.findings-emnlp.231",
+    "locator": "摘要及研究问题",
+    "tags": "词义分布 义项比例 义项分布 词义消歧 多义词 历时词义 歧义词 sense distribution disambiguation semantic change",
+    "text": "固定目标词和义项表，为不确定或无法归类的用例单设标签，记录每个时期抽到多少例、各义项多少例。每期可明确分类的用例数可作占比分母，同时单列不确定比例。旧义项表可能漏掉新义，应复查不能归类的语境。"
+  },
+  {
+    "id": "certainty",
+    "title": "学术论文怎样标注作者立场和不确定性",
+    "en": "Annotating scientific certainty and stance",
+    "paper": "2021.emnlp-main.784",
+    "locator": "摘要及确定性标注说明",
+    "tags": "作者立场 立场表达 学术立场 不确定性 确定性 模糊限制语 谨慎表达 科学传播 立场标记 stance certainty uncertainty hedging aspects science communications",
+    "text": "先确定是谁在陈述，再判断不确定性涉及结论、证据还是估计范围。可以先按句记录确定程度，再标出影响判断的片段。把作者自己的主张、对他人结论的转述和研究限制分开。只统计 may、might 等词容易把其他意义也算进去。"
+  },
+  {
+    "id": "adjudication",
+    "title": "两位标注者意见不一致怎么办",
+    "en": "Resolving disagreements between annotators",
+    "paper": "2021.humeval-1.15",
+    "locator": "摘要及分歧处理流程",
+    "tags": "分歧处理 仲裁 标注分歧 标注员 标注者 意见不一致 标注规范 评定者 一致率 disagreement adjudication consensus interrater guidelines",
+    "text": "先保留双方独立标注，再按分歧原因整理例句，例如边界、类别定义或上下文不足。修改规则后用新样本试标，记录规则版本和最终裁定。需要共同标准时可以协商裁定，若研究对象就是判断差异，应保留不同解释。"
+  },
+  {
+    "id": "parseme",
+    "title": "轻动词结构与多词表达如何划定边界",
+    "en": "Light verbs and verbal multiword expressions",
+    "paper": "2023.mwe-1.6",
+    "locator": "摘要和 PARSEME 语料资源说明",
+    "tags": "轻动词 轻动词结构 支持动词 多词表达 短语动词 动词习语 parseme lvc idioms verbal multiword expressions light verb construction vmwe",
+    "text": "PARSEME 提供跨语言的动词性多词表达标注资源。检索先依据词形和词序获取候选，再根据上下文区分轻动词结构、习语和自由组合。记录参与构式的词、插入成分和判断依据。动词后接名词只是初筛条件，不能直接证明轻动词用法。"
+  },
+  {
+    "id": "discontinuous",
+    "title": "不连续短语如何检索和复核",
+    "en": "Searching discontinuous expressions",
+    "paper": "2023.mwe-1.9",
+    "locator": "摘要及基于图的检索示例",
+    "tags": "不连续 非连续 插入成分 间隔词 间隔检索 跨距 图查询 多层检索 依存检索 parseme discontinuous graph querying multiword expressions layers",
+    "text": "线性检索时限定同一句内两个成分的先后和间隔，保存首尾词位，并核查中间是否插入无关从句。需要判断依存关系时，使用带有相应标注的资料进行多层检索。按词位接近得到的候选不能直接作为句法关系的证据。"
+  },
+  {
+    "id": "hedge-sense",
+    "title": "怎样判断一个词是否真的在缓和语气",
+    "en": "Disambiguating hedges in context",
+    "paper": "W19-4001",
+    "locator": "摘要及语境判断任务",
+    "tags": "模糊语 模糊限制语 缓和语 缓和策略 委婉语 情态动词 模糊词 hedge hedges hedging disambiguation ambiguity",
+    "text": "先列出可能的表达，逐条检查句中的实际作用。例如 may 可能表达推测，也可能表示许可。记录哪些用来减弱断言、哪些另有含义、哪些缺少上下文。报告候选数和复核后计入数，保留典型反例来说明判据。"
+  },
+  {
+    "id": "length-bias",
+    "title": "怎样控制篇幅对词汇丰富度的影响",
+    "en": "Text length and lexical richness",
+    "paper": "2023.nodalida-1.56",
+    "locator": "摘要及不同长度下的丰富度比较",
+    "tags": "词汇多样性 词汇丰富度 篇幅 文本长度 长度效应 词汇密度 lexical diversity text length vocabulary richness types tokens",
+    "text": "先按文章列出词数、不同词形数和体裁，检查两组长度是否接近。原始类符形符比容易受篇幅影响。可在可比长度范围内比较，或采用固定长度窗口并记录窗口大小。该文分析瑞典语语料，不能直接把其中的数值当作其他语言的标准。"
+  },
+  {
+    "id": "mattr",
+    "title": "用固定长度窗口计算词汇多样性",
+    "en": "Moving-average type–token ratio",
+    "url": "https://www.tandfonline.com/doi/full/10.1080/09296171003643098",
+    "by": "Michael A. Covington & Joe D. McFall (2010)",
+    "locator": "MATTR 方法说明",
+    "tags": "滑动窗口 移动平均 移动窗口 词汇多样性 移动平均类符形符比 mattr moving average type token ratio",
+    "text": "每篇文本独立计算。取固定长度的连续词序列，用不同词形数除以窗口内词数，向右移动一词后重算，最后求所有完整窗口比值的平均。记录大小写、词形处理和窗口长度。短于窗口的文本单独标为不足，不把别的文件拼接进来。"
+  },
+  {
+    "id": "dispersion",
+    "title": "一个词很常见，还是集中在几篇文章里",
+    "en": "Dispersion across corpus parts",
+    "url": "https://www.stgries.info/research/2008_STG_Dispersion_IJCL.pdf",
+    "by": "Stefan Th. Gries (2008)",
+    "locator": "DP 的定义和示例",
+    "tags": "离散度 分布均匀 分布集中 分散度 文档覆盖率 跨文本分布 dp dispersion proportions deviations gries",
+    "text": "计算原始 DP 时，先求每篇总词数占全库的比例，再求目标词在每篇中的次数占其全部次数的比例。对应比例之差取绝对值，求和后除以二。值越小，越接近按篇幅成比例的分布。零命中文件也要纳入，全库没有命中时不能计算。比较前固定切分单位。"
+  },
+  {
+    "id": "icnale",
+    "title": "ICNALE 如何匹配英语学习者样本",
+    "en": "Matching samples in ICNALE",
+    "url": "https://language.sakura.ne.jp/icnale/",
+    "by": "Shin Ishikawa · Kobe University",
+    "locator": "Brief Outline · Key Features",
+    "tags": "icnale 亚洲学习者 可比作文 学习者写作 题目控制 水平控制 对比中介语 essays speeches proficiency controlled topics",
+    "text": "选择相同任务、相同题目和可比水平。区分独白、对话、原始作文与编辑稿。若比较学习者群体，记录模块、版本、语言背景、分组和每组人数。一个人贡献多篇时，分析中保留作者编号。下载和使用以项目条款为准。"
+  },
+  {
+    "id": "childes",
+    "title": "CHILDES 儿童语言资料如何选取",
+    "en": "Selecting child language samples in CHILDES",
+    "url": "https://talkbank.org/childes/",
+    "by": "TalkBank · CHILDES",
+    "locator": "CHILDES · Data Access Levels",
+    "tags": "childes talkbank 儿童语言 亲子对话 儿童习得 儿童语料 纵向语料 chat child language acquisition",
+    "text": "先选择语言和子库，再核对参与者、年龄记录、采集场景、转写规则及访问权限。若研究儿童产出，应区分儿童和照护者话轮。追踪同一个孩子的变化时保留受试者和采集时间。引用子库时按其要求注明来源，不公开可识别身份的信息。"
+  },
+  {
+    "id": "complements",
+    "title": "如何区分开放补语与其他从句补语",
+    "en": "Distinguishing xcomp from ccomp",
+    "url": "https://universaldependencies.org/u/dep/xcomp.html",
+    "by": "Universal Dependencies",
+    "locator": "The Inherited Subject Criterion",
+    "tags": "xcomp ccomp 开放补语 从句补语 补语从句 主语控制 句法依存 控制结构 subject control complement clause",
+    "text": "判断下层谓词是否有自己的主语，以及省略主语的指称是否必须由上层论元决定。对 xcomp 来说，受上层论元控制是关键条件。仅看到不定式，或者未出现显式主语，都不足以确定关系。抽样时保留上层谓词及其论元。"
+  },
+  {
+    "id": "word-sketch",
+    "title": "如何对照 Sketch Engine 的搭配结果",
+    "en": "Interpreting Sketch Engine word sketches",
+    "url": "https://www.sketchengine.eu/guide/word-sketch-collocations-and-word-combinations/",
+    "by": "Sketch Engine",
+    "locator": "Word Sketch · Sketch grammar",
+    "tags": "词素描 词汇素描 词汇画像 语法搭配 搭配关系 sketch engine word sketch grammar cql collocation",
+    "text": "Word Sketch 按特定语法规则组织搭配。比较结果前核对语料版本、词形归并、词性、语法关系和最低次数。窗口共现与按语法关系筛选的搭配统计范围不同。先用同一批句子查出差异来自分词、词形归并还是关系判定。"
+  }
+]

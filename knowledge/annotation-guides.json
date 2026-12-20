@@ -1,0 +1,38 @@
+[
+  {
+    "id": "hu-evidentiality",
+    "tags": "胡壮麟 据素 言据性 evidentiality",
+    "match": "据素|证素|言据性|示证性|evidential(?:s|ity)?\\b",
+    "name": ["胡壮麟 · 据素", "Hu · Evidentiality"],
+    "labels": [
+      ["信念", "归纳", "传闻", "演绎", "信度", "言语资源", "预期"],
+      ["Belief", "Induction", "Hearsay", "Deduction", "Reliability", "Verbal resources", "Expectation"]
+    ],
+    "title": ["胡壮麟据素分类的应用与七类工作标签", "Seven working categories in an application of Hu’s model"],
+    "by": "H. Zhang (2023) · Journal of Contemporary Language Research, 2(4), 181–191",
+    "locator": "§2.3",
+    "url": "https://jclr.rovedar.com/index.php/JCLR/article/download/83/104#page=3",
+    "guide": [
+      "据应用研究整理，尚未对照胡壮麟原文。先找命题与信息来源。区分个人信念、由观察归纳、转述他人信息、从前提演绎，以及对可信程度、措辞是否贴切、是否符合预期的表达。须结合说话者和语境，不能见到情态词就归类。判据有歧义时标为待核。",
+      "Working guide from a secondary study, not checked against Hu’s original. Identify the proposition and source. Distinguish personal belief, inference from observation, reported information and reasoning from premises. Check whether the marker assesses credibility, wording or expectations. A modal alone is insufficient. Flag ambiguity."
+    ]
+  },
+  {
+    "id": "martin-white-heterogloss",
+    "tags": "多声介入 介入系统 heterogloss engagement",
+    "match": "多声介入|介入系统|评价理论|异声介入|heterogloss|appraisal theory|engagement system",
+    "name": ["Martin 与 White · 多声介入", "Martin & White · Heterogloss"],
+    "labels": [
+      ["扩展／引发", "扩展／归属／承认", "扩展／归属／疏离", "收缩／否认类／否认", "收缩／否认类／反预期", "收缩／宣称／赞同", "收缩／宣称／宣告", "收缩／宣称／背书"],
+      ["Expand / Entertain", "Expand / Attribute / Acknowledge", "Expand / Attribute / Distance", "Contract / Disclaim / Deny", "Contract / Disclaim / Counter", "Contract / Proclaim / Concur", "Contract / Proclaim / Pronounce", "Contract / Proclaim / Endorse"]
+    ],
+    "title": ["评价理论的介入系统与对话空间", "Engagement and dialogic space"],
+    "by": "J. R. Martin & P. R. R. White (2005) · The Language of Evaluation",
+    "locator": "Ch. 3 · p. 134",
+    "url": "https://www.prrwhite.info/Martin%20and%20White%2C%202005%2C%20CHPT%203%20%28sample%29%20The%20Language%20of%20Evaluation.pdf#page=56",
+    "guide": [
+      "只标多声介入，单声陈述可留空。判断作者如何对待其他可能立场。扩展包括提出可能性、引入外部声音时承认其存在或与之保持距离。收缩包括否定其他立场、打破预期、表示赞同、强调作者立场或为外部声音背书。赞同暂不细分。区分作者和被引者，不能从据素类别直接推断介入类别。",
+      "Annotate heterogloss only. Leave monogloss unmarked. Expansion entertains alternatives or attributes a view with acknowledgement or distance. Contraction rejects or counters alternatives, concurs, pronounces or endorses. Concur is not subdivided here. Distinguish the author from a quoted speaker. Assess engagement independently of evidentiality."
+    ]
+  }
+]

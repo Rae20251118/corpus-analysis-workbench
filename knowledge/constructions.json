@@ -1,0 +1,102 @@
+[
+  {
+    "id": "existential",
+    "title": "there be 存在句与地点用法",
+    "en": "Existential and locative there",
+    "tags": "存在句 存现句 地点 构式 there be there is there are existential expletive",
+    "text": "先用 there 加 be 的不同词形寻找候选，再看 there 是否承担地点意义。There is a path near the river 是存在句候选，I stayed there 是地点用法。若要纳入 There seems to be 或 There has been，应另列检索规则。直接相邻检索会漏掉这些形式。",
+    "by": "Universal Dependencies · English",
+    "url": "https://universaldependencies.org/en/dep/expl.html",
+    "locator": "expl"
+  },
+  {
+    "id": "extraposition",
+    "title": "形式主语 it 和 that 从句",
+    "en": "Extraposition with it and that",
+    "tags": "形式主语 外置 主语从句 it adjective that extraposition expletive",
+    "text": "把 it + be + 形容词 + that 作为起点，检查 that 后是否构成从句，以及 it 是否没有指向具体事物。记录中间是否可以插入副词、是否纳入省略 that 的例子。",
+    "by": "Universal Dependencies · English",
+    "url": "https://universaldependencies.org/en/dep/expl.html",
+    "locator": "expl"
+  },
+  {
+    "id": "passive",
+    "title": "被动语态和状态描写的区分",
+    "en": "Passives and stative descriptions",
+    "tags": "被动语态 主动 被动句 过去分词 get passive participle auxiliary voice",
+    "text": "be 后出现过去分词可以帮助寻找被动句，也可能是对状态的描写。判断时结合上下文和施事信息。若研究定义含 get 被动或省略助动词的分词短语，应分开查找并记录。",
+    "by": "Universal Dependencies · English",
+    "url": "https://universaldependencies.org/en/dep/aux-pass.html",
+    "locator": "aux:pass"
+  },
+  {
+    "id": "dative",
+    "title": "双宾构式与介词结构",
+    "en": "Double objects and prepositional variants",
+    "tags": "双宾语 双及物 交替 与格 dative ditransitive giver iobj",
+    "text": "先确定允许的动词和语义角色，再分开查找 give her a book 与 give a book to her 这类形式。两组名词连续出现不足以证明双宾关系，复核时要辨别一个名词短语内的修饰关系。",
+    "by": "Universal Dependencies · English",
+    "url": "https://universaldependencies.org/en/dep/iobj.html",
+    "locator": "iobj"
+  },
+  {
+    "id": "control",
+    "title": "动词补语的判断",
+    "en": "Open clausal complements",
+    "tags": "不定式 补语 控制 提升 动词 xcomp control raising infinitive",
+    "text": "检索动词加 to 和动词原形只能提供候选。检查补语中动作的执行者是谁，以及补语是否有独立的主语。区分目的状语和谓词要求的补语。",
+    "by": "Universal Dependencies · English",
+    "url": "https://universaldependencies.org/en/dep/xcomp.html",
+    "locator": "xcomp"
+  },
+  {
+    "id": "adverbial",
+    "title": "条件、时间和原因从句",
+    "en": "Conditional, temporal and causal clauses",
+    "tags": "状语从句 条件 时间 原因 if because when adverbial clause",
+    "text": "用 if、when、because 等词找候选，再检查从句与主句的关系。不能把每个 if 都记成条件句，例如 I wonder if she left 中的 if 引入疑问内容。",
+    "by": "Universal Dependencies · English",
+    "url": "https://universaldependencies.org/en/dep/advcl.html",
+    "locator": "advcl"
+  },
+  {
+    "id": "cxn-annotation",
+    "title": "怎样把构式定义转成标注标准",
+    "en": "Operationalizing an argument structure construction",
+    "tags": "论元结构 构式 标注 句型 识别 construction argument structure annotation english",
+    "text": "先列出研究对象的必要形式、语义角色和排除条件。用少量正例、反例和不确定例试标，再统一判断标准。保留原句、位置、判定理由和规则版本。若改动方案，应重新检查先前已标注的样本。",
+    "by": "Sung & Kyle (2024)",
+    "url": "https://aclanthology.org/2024.law-1.2/",
+    "locator": "Annotation Scheme for English Argument Structure Constructions Treebank"
+  },
+  {
+    "id": "cxn-distractors",
+    "title": "构式识别中的相似形式和歧义",
+    "en": "Ambiguous constructions and lookalikes",
+    "tags": "假阳性 消歧 歧义 同形 构式 名介名 npn disambiguation form meaning distractors",
+    "text": "区分表面候选、确属目标构式的例子和具体义项。以 day to day 为例，不能把所有“名词＋介词＋名词”都归入同一类。记录排除理由，保留无法确定的句子，避免把候选频次直接当成构式频次。",
+    "by": "Scivetti & Schneider (2025)",
+    "url": "https://aclanthology.org/2025.conll-1.24/",
+    "locator": "NPN identification and disambiguation"
+  },
+  {
+    "id": "cxn-slots",
+    "title": "固定词、开放位置和构式变体",
+    "en": "Fixed words and open slots",
+    "tags": "固定搭配 槽位 可变 构式 变体 schematicity cogs slots lexical",
+    "text": "先写出哪些位置必须是指定词，哪些可以填入某类词或短语。用典型句和变体检查覆盖情况。若同一构式允许多种形式，分别记录检索范围和例外，合并时按文件和位置去重。",
+    "by": "Bonial & Tayyar Madabushi (2024)",
+    "url": "https://aclanthology.org/2024.lrec-main.22/",
+    "locator": "CoGS corpus"
+  },
+  {
+    "id": "ocr-quality",
+    "title": "扫描件识别错误会怎样影响研究",
+    "en": "Checking transcription and OCR quality",
+    "tags": "识别错误 扫描件 清洗 图片 断词 pdf ocr quality preprocessing recognition",
+    "text": "识别错字可能改变词性判断和后续检索。建议按来源抽取若干页与原图对照，重点检查断词、引号、双栏顺序和低频词。先比较清洗前后材料，再决定是否采用自动整理的版本。",
+    "by": "Mieskes & Schmunk (2019)",
+    "url": "https://aclanthology.org/W19-3633/",
+    "locator": "OCR Quality and NLP Preprocessing · abstract"
+  }
+]

@@ -43,3 +43,7 @@ Desktop.ini
 *.xlsx
 *.xls
 *.xlsm
+
+# Local research library (PDFs, indexes and private paths)
+.corpuspilot/
+.corpuspilot-path

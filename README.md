@@ -1,18 +1,29 @@
-# Corpus Tool
+# CorpusPilot
 
-`v0.1.0-alpha`
+`v0.1.0-alpha` · CorpusPilot research assistant preview
+
+[![tests](https://github.com/Rae20251118/corpus-analysis-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/Rae20251118/corpus-analysis-workbench/actions)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![python: 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 
 > A local-first, reproducible corpus analysis workbench for linguistic research.
 
+**在线 Demo**：部署方法见 [docs/deployment.md](docs/deployment.md)，本地体验见下方 [Run](#run)。
+**中文使用说明**：[docs/research-assistant.md](docs/research-assistant.md)　·　**模型评测报告**：[MODEL_EVALUATION_REPORT.md](MODEL_EVALUATION_REPORT.md)
+
 ## Overview
 
-Corpus Tool is a small Python/Streamlit application for inspecting an English text corpus on a local machine. It keeps corpus loading, preprocessing, analysis, and export explicit so that a researcher can understand which token stream produced each result and reproduce it later.
+CorpusPilot is a Python/Streamlit application for local English corpus analysis and sentence annotation of Chinese and English text. It keeps corpus loading, preprocessing, analysis, and export explicit so that a researcher can reproduce each result.
 
-The current release is intentionally an alpha repository: it focuses on a reliable single-corpus workflow rather than a large platform or a complete corpus-linguistics suite.
+A project holds one target and an optional reference corpus. The dashboard, corpus controls and research assistant share the same project and analysis results.
+
+![CorpusPilot workbench](docs/workbench.png)
 
 ## Current Features
 
-- UTF-8 `.txt` corpus loading with strict decoding and validation.
+- Batch import of PDF, Word (.docx and common unencrypted .doc), images, scans, text and Markdown.
+- Local OCR and reversible layout cleanup with a side-by-side preview.
+- Natural-language construction plans, file-level counts, highlighted examples and optional review.
 - Configurable, documented preprocessing.
 - Corpus statistics: total characters, total tokens, unique word types, and type-token ratio.
 - Deterministic word-frequency analysis.
@@ -24,15 +35,26 @@ The current release is intentionally an alpha repository: it focuses on a reliab
 - `.xlsx` export using pandas and openpyxl.
 - Preprocessing and collocation reproducibility metadata in exported workbooks.
 - Automated tests for loading, preprocessing, analysis, and workbook structure.
+- Local bilingual retrieval over editorial notes, with optional PDF passages, BGE-M3 and Chroma.
+- Optional, session-only user-provided Chat Completions connections for source-linked advice and constrained analysis plans.
+- Related OpenAlex records appear alongside literature requests. Metadata never enters the model evidence.
+- Bilingual interface, a fixed linguistics role, eleven LangChain tools, and per-project conversational context.
+- Conversational document statistics, two-corpus word rates, downloadable bar and dot charts, and confirmation-gated reuse of selected paper methods.
+- Bounded replanning, local recovery, and explicit next steps when the requested analysis cannot be verified.
+- Sentence annotation with independent coding layers, checked spans, automatic batches and counts separated by review status. Optional method drafts include examples and exclusion criteria.
+- Switch between the 30 most recent successful research runs on the current materials.
+- Describe an annotation goal in chat. The assistant can ask about one ambiguity at a time, propose a method with examples, and apply it to the corpus after consent.
+- Clickable result words, full-text navigation, selective Excel export and grouped reports.
+- PDF, DOCX, Markdown and plain text knowledge imports with local chunking, vectorization and deletion.
+- Positive keyword ranking using the target and reference corpora.
 
 ## Installation
 
 Use Python 3.10 or newer. From a clean checkout:
 
 ```bash
-# Replace these placeholders with the URL and directory name of your repository.
-git clone REPOSITORY_URL
-cd REPOSITORY_DIRECTORY
+git clone https://github.com/Rae20251118/corpus-analysis-workbench.git
+cd corpus-analysis-workbench
 python -m venv .venv
 ```
 
@@ -48,13 +70,23 @@ Activate the virtual environment:
 source .venv/bin/activate
 ```
 
-Install the project dependencies:
+Install the core dependencies (statistics, frequency, KWIC, n-grams, collocations,
+keywords, annotation and the local research assistant):
 
 ```bash
 python -m pip install -r requirements.txt
+python -m research.language_data
 ```
 
-The repository does not require a database, cloud service, account, API key, or external corpus service.
+The core install is enough for the online demo and the full test suite. Add OCR
+(scans/images) and the offline semantic/vector index only when you need them:
+
+```bash
+python -m pip install -r requirements-rag.txt
+```
+
+Local corpus analysis and the packaged method notes work without an account or an API key.
+To build the optional PDF, semantic and bibliography indexes, follow the [research assistant guide](docs/research-assistant.md).
 
 ## Run
 
@@ -64,7 +96,7 @@ From the project directory, with the virtual environment active:
 streamlit run app.py
 ```
 
-Upload one English UTF-8 `.txt` file, select the preprocessing settings in the sidebar, and use the tabs for frequencies, n-grams, KWIC, collocations, and Excel export.
+Use **研究工作台** to upload study files and ask a research question. **我的材料** manages study and comparison groups. **知识库** is for references, separate from the study corpus. The bottom-left control switches interface languages. Projects and model credentials last for the current session. Export results before reloading. Reference indexes persist on disk.
 
 ## Tests
 
@@ -74,13 +106,7 @@ Run the complete test suite with:
 pytest -q
 ```
 
-The repository-preparation check reported:
-
-```text
-38 passed
-```
-
-That number describes the current test suite at this release point; future changes may add or reorganize tests.
+The core test suite uses a loopback HTTP fixture and simulated model responses. It needs no cloud credentials and makes no paid requests.
 
 ## Methodology
 
@@ -88,13 +114,31 @@ That number describes the current test suite at this release point; future chang
 
 The application keeps three concepts separate:
 
-1. **Raw text** is the strictly UTF-8-decoded content of the uploaded file. It is not silently normalized, repaired, or rewritten.
+1. **Source text** is extracted locally with page and file provenance. The study can use the extracted version or a cleaned copy. Legacy encodings are detected on a best-effort basis. Image and scanned-page text needs a check against the original.
 2. **Base token stream** is the complete ordered token sequence produced by the explicit preprocessing configuration. It is the source for corpus statistics, KWIC positions, n-gram adjacency, collocation windows, and corpus frequencies.
 3. **Analysis filtering** is an optional later filter for frequency candidates, n-gram result rows, and collocation candidate rows. It must not mutate raw text or compress the base positional stream.
 
+### Construction searches
+
+A connected model can propose multiple bounded patterns, category labels and a downstream report. Local mode supports common templates and quoted phrases. Searches use unfiltered English tokens, including function words. Accepted components include words, alternatives, optional tokens, inflection sets (BE/HAVE/DO), English POS tags and bounded gaps. A token may repeat from 0 to 12 times using a bounded range such as ADJ{0,3}. MOD includes determiners, possessives, numerals, adjectives and adverbs. SENTENCE selects one candidate per sentence fragment. Identical spans from multiple rules count once under the first matching rule. For a relation that the pattern syntax cannot express, a connected model can generate a sentence selector. The application validates its token offsets before retrieving any example text.
+
+### Custom analysis programs
+
+A planner can request a read-only calculation over words by document or across the target corpus, with document sizes for corpus-wide analysis. The local planner includes mean word length, hapax share by token count, moving-average type–token ratio and raw DP. No results are imputed for insufficient input. See [the user guide](docs/research-assistant.md) for definitions and examples.
+
+The runner uses the pinned [QuickJS-NG Python binding](https://pypi.org/project/quickjs-ng/0.18.0.2/) in a separate short-lived process. The JS guest has no registered host functions, file or network interface, Python imports, provider credentials or document paths. It receives prepared word arrays and, for selectors that request them, POS tags. The runner limits input to 16 MB, each JS heap to 96 MiB, CPU time to 4 seconds per invocation, and each worker to 10 seconds of wall time. The parent validates every returned position or value. The tool can be disabled in settings. This is a local application, not a hardened multi-tenant execution service.
+
+Programs run against synthetic checks first. On a failed check or computation the planner can revise only the program body once, using a fixed diagnostic, the original procedure and unchanged synthetic examples. These checks cannot guarantee that the proposed measure is scientifically appropriate. Review the formula and check examples against real data before drawing conclusions.
+
+Local analysis runs automatically when the switch in the assistant is on. Turn it off to inspect each plan. The assistant retains up to 40 turns per project in session memory. Up to six recent requests, plans, clarifications and statuses on the same connection plus available table names and row counts can inform later requests. The separate result interpretation action previews its data before sharing. Reports filter before grouping, then rank and limit the output. Grouped row counts refer to the source table. Grouping a construction by file also provides rates based on the file's full token count.
+
+A match cannot cross a file, page, line or sentence boundary. Punctuation-based sentence splitting can miss matches near abbreviations. At each starting token the matcher takes the shortest valid end and retains overlapping starts. Counts use base tokens as denominators. Candidate frequency and reviewed frequency are separate. Reports contain examples and their file, page where available, and one-based token position. This is a candidate search, not a full syntactic parser.
+
+Only an explicit review submission sends matched excerpts to a model. Each batch is validated as a whole and previously resolved examples are skipped. The user can stop after a batch or override an individual decision. Keep uploaded references private unless the independent sharing setting is enabled.
+
 ### Preprocessing contract
 
-The default configuration is:
+New projects use the defaults below. The climate demo starts with stopword filtering enabled.
 
 | Setting | Default | Exact behavior |
 | --- | --- | --- |
@@ -141,6 +185,10 @@ unique_word_types / total_tokens
 
 and is `0.0` for an empty base stream. Frequency rows are counted from base tokens and may then be filtered for stopwords. They are sorted deterministically by descending frequency and ascending word.
 
+### Keywords
+
+The two corpora use identical preprocessing. For each candidate, the 2×2 table counts the candidate and all other base tokens in each corpus. The score is twice the sum of observed counts times the natural log of observed over expected counts. Zero observations contribute zero. Only words with a higher target rate are shown, ranked by descending G², target count and then ascending spelling. The minimum applies to target frequency. The scores are exploratory, without multiple-testing correction. Per-million values use the full base-token counts. The workbook's relative-frequency column uses the filtered frequency total.
+
 ### N-grams
 
 The `N-grams` tab supports `n = 1`, `n = 2`, and `n = 3`:
@@ -183,7 +231,7 @@ LogDice = 14 + log2((2 * O11) / (R1 + C1))
 
 Every analysis call receives an explicit `PreprocessingConfig`. The Streamlit page shows the current lowercase, numeric, hyphen, and stopword settings, and the source code documents the fixed punctuation, apostrophe, token, and stopword rules.
 
-An exported workbook contains:
+Select sheets in the export dialog. The current table is selected by default. The complete programmatic export includes the following sheets when available.
 
 - `Statistics`
 - `Frequencies`
@@ -192,19 +240,24 @@ An exported workbook contains:
 - `Ngrams`
 - `Collocations`
 - `CollocationSettings`
+- `ResearchSettings` for project exports, with corpus hashes and analysis parameters
+- `Keywords` when a comparison has run
+- `Materials` for upload hashes and cleanup choices
+- `ConstructionCounts` and `Examples` after a construction search
+- `Report` for filtered or grouped results
+- `Measures` for custom document or corpus values, including missing results marked with a dash
 
 `Preprocessing` records the full preprocessing configuration and assumptions. `CollocationSettings` records the node, `N`, `R1`, windows, minimum frequency, sort order, preprocessing choices, counting unit, and association-measure formulas/version. If collocation has not been run, the workbook still contains an empty `Collocations` sheet and records `Status = not_run`.
 
 ## Known Limitations
 
-- The current workflow accepts a single `.txt` corpus at a time.
+- Each study or comparison group can contain multiple files. File boundaries block cross-file windows.
 - The tokenizer is English-oriented and based on simple ASCII letter/alphanumeric rules.
 - Collocation supports only a single-token node, not phrase nodes.
-- There is no sentence-boundary model or sentence segmentation.
+- Sentence boundaries for constructions use punctuation and line breaks. Traditional KWIC, n-grams and collocations can cross sentence boundaries within a file.
 - Positional windows may cross sentence, punctuation, and line boundaries.
-- POS tagging is not implemented.
+- English POS matching uses the NLTK averaged perceptron tagger. Install its verified JSON data with `python -m research.language_data`.
 - Lemmatization is not implemented.
-- Multi-document or multi-file corpus support is not implemented yet.
 - The built-in stopword list is small and custom stopword file upload is not yet implemented.
 - Statistical phrase detection, skip-grams, additional association measures, and significance testing are outside this release.
 
@@ -214,11 +267,16 @@ An exported workbook contains:
 
 The project does not claim full compatibility with AntConc. The first planned comparison is a small manual benchmark using the same corpus, node, preprocessing settings, and `Lx/Ry` window.
 
+## Model Evaluation
+
+A reproducible DeepSeek evaluation follows the PRD acceptance targets (tool selection,
+parameter extraction, structured output, task completion) on an 18-case, 7-category test set.
+See [MODEL_EVALUATION_REPORT.md](MODEL_EVALUATION_REPORT.md) for real results and
+[`eval/`](eval) to rerun it.
+
 ## Roadmap
 
 - AntConc benchmark
-- Multi-file corpus support
-- Keyword analysis
 - Custom stopwords
 - Richer concordance search
 
@@ -227,23 +285,38 @@ No roadmap item has a promised release date.
 ## Project Structure
 
 ```text
-corpus-tool/
+corpus-analysis-workbench/
 ├── app.py
+├── research/          # provider boundary, planning, local tools and retrieval
+├── knowledge/         # editorial notes and pinned publication metadata
+├── docs/
+│   ├── research-assistant.md
+│   └── deployment.md   # Streamlit Community Cloud demo guide
 ├── core/
 │   ├── collocation.py
 │   ├── concordance.py
+│   ├── constructions.py
 │   ├── frequency.py
+│   ├── keywords.py
 │   ├── loader.py
 │   ├── ngrams.py
 │   ├── preprocessing.py
 │   └── tokenizer.py
+├── eval/              # model evaluation harness + deterministic baseline
+│   ├── run_eval.py
+│   ├── deterministic.py
+│   └── testset.json
 ├── export/
 │   └── excel.py
 ├── sample_data/
 ├── tests/
+├── .github/workflows/ci.yml
 ├── AGENTS.md
+├── LICENSE
+├── MODEL_EVALUATION_REPORT.md
 ├── PROJECT_STATE.md
 ├── README.md
 ├── VERSION
-└── requirements.txt
+├── requirements.txt
+└── requirements-rag.txt
 ```

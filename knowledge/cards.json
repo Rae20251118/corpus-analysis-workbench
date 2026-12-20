@@ -1,0 +1,420 @@
+{
+  "references": {
+    "lancs": [
+      "Lancaster University",
+      "https://corpora.lancs.ac.uk/clmtp/2-stat.php"
+    ],
+    "ucrel": [
+      "Paul Rayson · UCREL",
+      "https://ucrel.lancs.ac.uk/llwizard.html"
+    ],
+    "assoc": [
+      "Bhalla & Klimcikova (2019)",
+      "https://aclanthology.org/W19-4428/"
+    ],
+    "sketch": [
+      "Sketch Engine",
+      "https://www.sketchengine.eu/glossary/logdice/"
+    ],
+    "project": [
+      "本项目 README · v0.1.0-alpha",
+      "https://github.com/Rae20251118/corpus-analysis-workbench/blob/0e14874/README.md"
+    ],
+    "antconc": [
+      "Laurence Anthony",
+      "https://www.laurenceanthony.net/software/antconc/"
+    ],
+    "essentials": [
+      "Anderson et al. · Essentials of Linguistics 2e",
+      "https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/"
+    ],
+    "coha": [
+      "English-Corpora.org · COHA",
+      "https://www.english-corpora.org/coha/help/texts.asp"
+    ],
+    "coca": [
+      "English-Corpora.org · COCA",
+      "https://www.english-corpora.org/coca/help/texts.asp"
+    ],
+    "bnc": [
+      "University of Oxford · British National Corpus",
+      "https://www.natcorp.ox.ac.uk/corpus/index.xml?ID=numbers"
+    ],
+    "ccl": [
+      "北京大学中国语言学研究中心",
+      "https://ccl.pku.edu.cn/news/535/detail"
+    ],
+    "wals": [
+      "WALS Online",
+      "https://wals.info/"
+    ],
+    "bnc2014": [
+      "Lancaster University · BNC2014",
+      "https://corpora.lancs.ac.uk/bnc2014/"
+    ],
+    "bcc": [
+      "北京语言大学 · BCC 使用帮助",
+      "https://bcc.blcu.edu.cn/help.html"
+    ],
+    "clec": [
+      "桂诗春、杨惠中（2003）· 上海外语教育出版社",
+      "https://www.sflep.com/show-20-53-1.html"
+    ],
+    "icle": [
+      "UCLouvain · International Corpus of Learner English",
+      "https://corpora.uclouvain.be/cecl/icle/home"
+    ],
+    "ud": [
+      "Universal Dependencies",
+      "https://universaldependencies.org/introduction.html"
+    ],
+    "glottolog": [
+      "Glottolog · Langdoc",
+      "https://glottolog.org/"
+    ]
+  },
+  "cards": [
+    {
+      "id": "corpus",
+      "kind": "语言学基础",
+      "title": "什么是语料库语言学",
+      "tags": "语料库语言学 语料库研究 实证语言学 corpus linguistics corpora",
+      "text": "语料库语言学用系统收集的真实语言材料回答语言问题。先限定目标语言变体和样本范围，再把问题转成可以检索或标注的特征。例如比较两个时期时，要区分表达形式的变化和材料体裁比例的变化。",
+      "source": "stefanowitsch2020",
+      "locator": "§2.3 · PDF 72 起"
+    },
+    {
+      "id": "wordlist",
+      "kind": "分析方法",
+      "title": "词频表与关键词表有什么区别",
+      "tags": "词频 词表 高频词 关键词 参照语料 目标语料 wordlist word frequency keyword keyness reference corpus",
+      "text": "词频表回答某个词在这一组文本里出现多少次。关键词分析要先选定参照语料，比较两个语料中各词的相对使用情况。只提供一组新闻时，可以先出词频表。要报告“显著偏多”，还需要说明参照组、统计量与筛选规则。",
+      "source": "stefanowitsch2020",
+      "locator": "§10.1 · PDF 369–374"
+    },
+    {
+      "id": "normalize",
+      "kind": "分析方法",
+      "title": "两组语料长度不同，如何比较词频",
+      "tags": "标准化频率 归一化 相对频率 每百万词 每万词 词频 语料规模 频次 频率 不等长 pmw normalised normalized frequency",
+      "text": "比较篇幅不等的语料时，先统一分词和纳入规则。每百万词频率等于某词的原始次数除以该组有效词次总数，再乘 1,000,000。并列报告原始次数和分母。若研究对象是两种可互换的语法形式，分母还可能需要改为两种形式出现的全部可选位置。",
+      "source": "lancs",
+      "locator": "Statistics in corpus linguistics"
+    },
+    {
+      "id": "ll",
+      "kind": "分析方法",
+      "title": "关键词的对数似然和效应量怎么读",
+      "tags": "关键词 显著性 对数似然 似然比 统计检验 效应量 log likelihood log ratio keyness g2",
+      "text": "用目标组和参照组的原始次数及各自总词数做对数似然检验。差异方向由两组相对频率判断。另列 log₂ 比率表示差异大小，非零时比率值为 1 表示相对频率是参照组的两倍。出现零频需明确平滑规则，批量检验要交代多重比较处理。",
+      "source": "ucrel",
+      "locator": "Log-likelihood and effect size calculator"
+    },
+    {
+      "id": "kwic",
+      "kind": "分析方法",
+      "title": "KWIC 语境索引的窗口怎么设",
+      "tags": "语境 共现行 上下文 索引行 检索 窗口 左右 关键词语境 concordance kwic window",
+      "text": "KWIC 将检索词居中，把左右一定范围的词放在同一行。先用小窗口检查词形、近邻和误命中，再扩大窗口核对语义与跨句指代。记录两侧各取几个词、是否区分大小写。工作台的 KWIC 按词位截取，可跨句，不能直接据此判断句法关系。",
+      "source": "stefanowitsch2020",
+      "locator": "§2.2 · PDF 66–70，另含本项目窗口说明"
+    },
+    {
+      "id": "collocation",
+      "kind": "分析方法",
+      "title": "如何选择搭配窗口与计数单位",
+      "tags": "搭配词 节点词 左右跨度 共现频次 窗口 搭配 collocate collocation span window cooccurrence",
+      "text": "研究紧邻的修饰关系时先看紧邻位置。研究较宽语境中的词汇共现时可比较几个事先设定的窗口，分别报告左右跨度。线性窗口中的共现不等于依存关系。当前工作台按每个节点窗口内的实际出现次数累加，同一词可重复计入。",
+      "source": "stefanowitsch2020",
+      "locator": "§7.1 · PDF 231 起，另含本项目计数说明"
+    },
+    {
+      "id": "association",
+      "kind": "分析方法",
+      "title": "MI、T-score 与 LogDice 如何选择",
+      "tags": "互信息 搭配强度 搭配指标 低频 共现 最低频次 mi pmi mutual information t-score tscore logdice association measures",
+      "text": "MI 关注观察共现相对于期望值的提升，极少出现的组合也可能得高分。T-score 会受频次影响，LogDice 结合节点、候选词及共现频次衡量关联。先按研究问题选排序指标，再报告共现次数、最低频次和例句。不同软件的窗口与期望频数定义需另行核对。",
+      "source": "assoc",
+      "locator": "搭配排序比较，另参见工作台的指标实现"
+    },
+    {
+      "id": "logdice",
+      "kind": "分析方法",
+      "title": "LogDice 的数值能说明什么",
+      "tags": "搭配强度 搭配词 共现 logdice log dice",
+      "text": "LogDice 描述词与词结合的典型程度。它使用节点词频、候选词频和共同出现的次数。跨语料比较时仍需统一关系定义与计数窗口。高分不能单独证明差异显著，也不能证明有特定语义关系。",
+      "source": "sketch",
+      "locator": "logDice 术语说明"
+    },
+    {
+      "id": "ttr",
+      "kind": "分析方法",
+      "title": "词形、词次与类符形符比",
+      "tags": "词形 词次 词种 词汇丰富度 类符 形符 词汇多样性 语料长度 ttr type token ratio lexical diversity",
+      "text": "Token 是按既定分词规则计出的每次出现，type 是去重后的不同形式。TTR 等于 type 数除以 token 数。文本变长时相同形式更容易重复，直接横比长度差异很大的文本可能误导。可以控制样本长度，并报告切分和抽样规则。",
+      "source": "lancs",
+      "locator": "Type-token ratio"
+    },
+    {
+      "id": "ngram",
+      "kind": "工作台",
+      "title": "N-gram 和停用词怎样影响相邻关系",
+      "tags": "词簇 连续词串 二元组 三元组 停用词 邻接 n-gram ngram bigram trigram stopwords",
+      "text": "本项目从完整的基础词序列构造相邻窗口，之后才按停用词设置筛掉结果行。例如 cat and dog 有 cat and、and dog 两组相邻词。即使过滤 and，也不能把 cat dog 计为原文出现的二元组。当前支持 n 等于 1、2 或 3。",
+      "source": "project",
+      "locator": "README · N-grams / Stopwords and positional integrity"
+    },
+    {
+      "id": "preprocessing",
+      "kind": "工作台",
+      "title": "分词、大小写与连字符如何影响结果",
+      "tags": "分词 预处理 清洗 大小写 停用词 连字符 数字 词形还原 tokenize preprocessing hyphen lowercase lemma",
+      "text": "英文工作台默认转小写、排除含数字的候选词、拆分 ASCII 连字符并保留停用词。内部撇号可保留。统计前先确认 well-known 是否当作一个词，专名是否保留大小写。当前程序没有词形还原，动词的不同形式可能分别入表。",
+      "source": "project",
+      "locator": "README · Preprocessing contract"
+    },
+    {
+      "id": "antconc",
+      "kind": "软件资料",
+      "title": "用 AntConc 复核工作台的结果",
+      "tags": "antconc 复核 对照 工具 分词 词表 一致性",
+      "text": "在 AntConc 中载入相同的测试文本，先核对编码、词元定义、大小写和停用词设置，再比节点频次、左右窗口以及逐条命中。若计数相同但排序不同，核对关联指标的定义。此处是复核步骤，项目还没有完成外部一致性验证。",
+      "source": "antconc",
+      "locator": "Corpus Manager 与 Concordance"
+    },
+    {
+      "id": "design",
+      "kind": "研究设计",
+      "title": "从选题写到可复查的论文研究设计",
+      "tags": "论文设计 研究设计 研究方法 研究问题 操作化 假设 因变量 自变量 选题 论文方法 研究方案 research design hypothesis operationalization",
+      "text": "把“中美媒体的气候报道有何差异”收窄成可观察的问题，例如限定时间、新闻类型和媒体后，比较两组报道中某组情态表达的分布。预先说明抽样单位、检索式、排除规则、分母、统计方法和人工复核。把探索所得的新假设留给独立样本验证。",
+      "source": "stefanowitsch2020",
+      "locator": "§3.1–3.3 · PDF 77–120，含自拟研究例"
+    },
+    {
+      "id": "sampling",
+      "kind": "研究设计",
+      "title": "两组新闻怎样抽样才可比",
+      "tags": "对比研究 新闻语料 中美媒体 抽样 采样 分层 平衡 代表性 可比性 体裁 语域 混杂 sampling representativeness register genre confounding",
+      "text": "先界定推断范围，再按时期、主题、文体及来源分层。避免一组集中在社论、另一组集中在通讯。保留文档标识，标记转载和近重复，报告每层篇数及词数。若要考察媒体差异，应检查少数媒体或长文是否决定总体结果。",
+      "source": "stefanowitsch2020",
+      "locator": "§2.1.2 · PDF 44 起，含新闻抽样建议"
+    },
+    {
+      "id": "reference",
+      "kind": "研究设计",
+      "title": "关键词分析要用什么参照语料",
+      "tags": "参照库 参考库 参照语料 参考语料 关键词 目标库 对照组 语料库选择 体裁 reference corpus target keyness keywords",
+      "text": "先写清楚要解释的对比。若研究某媒体相对同类媒体的用词，应尽量匹配年份、题材和体裁。若比较专业文本与一般语言，可以选择覆盖范围更广的基准库。更换参照库会改变关键词的解释，论文中应写明版本、抽样和筛选条件。",
+      "source": "stefanowitsch2020",
+      "locator": "§10.1 · PDF 369–374"
+    },
+    {
+      "id": "precision",
+      "kind": "研究设计",
+      "title": "如何估计检索的准确率和召回率",
+      "tags": "召回率 查准率 查全率 准确率 精确率 检索式 误检 漏检 抽样复核 precision recall retrieval",
+      "text": "查准率的分母是检出的候选，查全率的分母是应检出的全部真实实例。只看命中行可以估计误检，却无法识别所有漏检。另抽一批完整文本独立人工标注，或使用已标金标准，对照检索式并保留误检和漏检的实例。",
+      "source": "stefanowitsch2020",
+      "locator": "§4.1.2 · PDF 127 起"
+    },
+    {
+      "id": "annotation",
+      "kind": "研究设计",
+      "title": "人工标注与一致性检查",
+      "tags": "标注 一致性 双人 编码 手册 标注员 信度 分歧 复核 annotation coding agreement",
+      "text": "先定义标注单位和类别，给每类写出正例、反例及边界例。让两位标注者在同一子样本上独立判断，保留仲裁前结果用于一致性评估，再讨论分歧并修订手册。报告样本量、类别分布、指标及仲裁方式。",
+      "source": "stefanowitsch2020",
+      "locator": "§4.2 · PDF 136 起"
+    },
+    {
+      "id": "statistics",
+      "kind": "研究设计",
+      "title": "统计检验取决于观测单位和数据类型",
+      "tags": "统计检验 卡方检验 显著性 非参数 独立性 样本量 观测单位 p值 chi-square significance testing independent",
+      "text": "先区分类别计数、顺序变量与连续测量，说明观测是否配对、是否按作者或文档聚集。分类计数可考虑列联表，先检查期望频数及独立性。多条命中来自同一作者时，直接把每次命中都当成独立样本可能夸大证据。",
+      "source": "stefanowitsch2020",
+      "locator": "§6.3–6.6 · PDF 193–230"
+    },
+    {
+      "id": "methods",
+      "kind": "研究设计",
+      "title": "论文方法部分应保留哪些信息",
+      "tags": "论文写作 方法部分 方法说明 可复现 研究流程 研究方法 论文设计 研究报告 methodology reproducibility",
+      "text": "先交代语料来源、版本、纳入标准及各组规模，再说明清洗和分词、检索表达式、人工标注、统计量及软件版本。把每项研究问题对应到观测单位和比较方法。尚未执行的步骤用计划语气，结果数字等运行和复核后再填。",
+      "source": "stefanowitsch2020",
+      "locator": "第 3–6 章，按本项目整理的记录清单"
+    },
+    {
+      "id": "phonology",
+      "kind": "语言学基础",
+      "title": "语音学、音系学与音位变体",
+      "tags": "语音学 音系学 音位 音素 音位变体 最小对立 phonology phonetics phoneme allophone",
+      "text": "语音学可以描述实际发音的声学和发音特征。音系学关注哪些差异在某种语言中区别意义、哪些受环境制约。研究时要区分音位和具体语音实现，仅凭普通拼写文本难以判定实际发音。",
+      "source": "essentials",
+      "locator": "第 3–4 章，延伸阅读"
+    },
+    {
+      "id": "morphology",
+      "kind": "语言学基础",
+      "title": "词素与构词能产性",
+      "tags": "构词法 形态学 词素 语素 词缀 单现词 生产力 能产性 morphology morpheme hapax productivity",
+      "text": "先明确统计的是含某词缀的词次、不同派生词的词型，还是仅出现一次的派生词。三种数量含义不同。以字母串匹配词缀会混入形式相同但构词关系不同的例子，应在语境中复核。",
+      "source": "stefanowitsch2020",
+      "locator": "§9.1.1 · PDF 326–335"
+    },
+    {
+      "id": "syntax",
+      "kind": "语言学基础",
+      "title": "句法成分与连续词串",
+      "tags": "语法 句法 成分 短语 句法结构 依存 syntax constituency phrase grammar",
+      "text": "成分分析检验一组词在结构上是否作为整体发挥作用。替换或移位可以提供线索，需结合多个诊断。连续词序列常常跨越短语边界，N-gram 的频次不能直接当成某个句法结构的频次。",
+      "source": "essentials",
+      "locator": "§6.4，延伸阅读"
+    },
+    {
+      "id": "semantics",
+      "kind": "语言学基础",
+      "title": "语义、语用和会话含义如何区分",
+      "tags": "语义学 语用学 语境 会话含义 会话含意 蕴涵 预设 格赖斯 semantics pragmatics implicature presupposition entailment",
+      "text": "区分表达式通常编码的内容、说话者假定为已知的背景和听者结合语境推导的意思。标注会话含义前，保留前后话轮并检查推断能否被后文取消。单独出现某个词通常不足以判断说话者意图。",
+      "source": "kroeger2022",
+      "locator": "第 1、3、8 章"
+    },
+    {
+      "id": "diachronic",
+      "kind": "语料库指南",
+      "title": "COHA 怎样做美式英语历时研究",
+      "tags": "coha 历时 历史美语 历史美国英语 年代 体裁 历时语料 historical american english diachronic",
+      "text": "COHA 适合考察美国英语用法随时间的变化。取数时按年代记录各体裁的覆盖范围、实际分母和检索式。不同年代的材料来源有变化，解释趋势时应分体裁复查，并抽检旧拼写或文本识别错误。",
+      "source": "coha",
+      "locator": "COHA · Texts and genres"
+    },
+    {
+      "id": "coca",
+      "kind": "语料库指南",
+      "title": "COCA 适合做哪种对比",
+      "tags": "coca 当代美国英语 当代美语 美国英语 语域 体裁 contemporary american english",
+      "text": "COCA 覆盖 1990–2019 年的多种美国英语体裁，可用于同期语域比较。先决定要看年份、体裁还是两者交叉，再记录各子库的词数和检索条件。影视字幕、口语转写和网页有不同来源，口语研究应说明具体选了哪类。",
+      "source": "coca",
+      "locator": "COCA · Texts and genres"
+    },
+    {
+      "id": "bnc",
+      "kind": "语料库指南",
+      "title": "BNC 的书面和口语比例",
+      "tags": "bnc 英国国家语料库 英语国家语料库 英国英语 英式英语 书面 口语 british national corpus",
+      "text": "经典 BNC XML 版按词数约九成为书面语，一成为转写口语。比较两种语域时应分别使用相应子库的分母。报告所用版本，区分拼写词与标注单元的计数，也不要把该版直接等同于 BNC2014。",
+      "source": "bnc",
+      "locator": "BNC XML Edition · The BNC in numbers"
+    },
+    {
+      "id": "ccl",
+      "kind": "语料库指南",
+      "title": "北大 CCL 的古代与现代汉语材料",
+      "tags": "ccl 北大 汉语语料库 北京大学 现代汉语 古代汉语 断代 文体",
+      "text": "北大 CCL 的 2026 版区分现代和古代汉语材料，内部还有文体、来源和年代划分。先选符合问题的子库，记录系统版本、检索条件、查询日期及去重方法。官方介绍的总体规模按字符计，不能直接当作分词后的总词数。",
+      "source": "ccl",
+      "locator": "北京大学 CCL 2026 版系统说明"
+    },
+    {
+      "id": "wals",
+      "kind": "资源导航",
+      "title": "如何用 WALS 比较不同语言的结构",
+      "tags": "语言类型学 类型学 跨语言 语系 特征 wals typology",
+      "text": "WALS 可按结构特征查询覆盖的语言和原始参考文献。研究某种语序的跨语言分布时，先读特征定义，再确认哪些语言有数据，哪些只是未编码。引用具体章节、作者和数据库版本，避免把缺失值当作否定类别。",
+      "source": "wals",
+      "locator": "WALS Online · 引用章节与版本"
+    },
+    {
+      "id": "collocation-paper",
+      "kind": "论文案例",
+      "title": "搭配提取的评价要区分搭配类型",
+      "tags": "实证研究 论文案例 搭配提取 学习者 教学 评价方法 bhalla klimcikova evaluation collocation extraction",
+      "text": "Bhalla 和 Klimcikova 比较在同一语料上使用不同方法的搭配学习资源。借鉴这个设计时，可先固定语料和评价标准，再分搭配类型比较排序。若研究用线性窗口提取，需与依存关系限定的研究分开解释。",
+      "source": "bhalla2019",
+      "locator": "摘要及实验部分 · PDF 1–9"
+    },
+    {
+      "id": "wordorder-paper",
+      "kind": "论文案例",
+      "title": "如何把语序问题转成可标注变量",
+      "tags": "双宾语 语序 儿童语言 习得 变量 德语 论文案例 句法 word order double objects child language animacy",
+      "text": "Sauermann 和 Höhle 以德语儿童语言及对儿童说的话为材料考察双宾语语序。可借鉴其变量设计，分别标注语序、生命度和定指性等因素，再考察这些因素是否相互关联。该研究不能直接支持英语中的相同结论。",
+      "source": "sauermann2018",
+      "locator": "摘要与研究设计 · PDF 1 起"
+    },
+    {
+      "id": "anaphora-paper",
+      "kind": "论文案例",
+      "title": "怎样研究低频表达 do thus",
+      "tags": "指代 照应 回指 事件 话语 英语 论文案例 do thus anaphora anaphoric event reference",
+      "text": "Wampler 的论文以真实用例考察 do thus 的事件回指用法，并与 do so、do it、do this 和 do that 等形式比较。做类似研究可先收集候选行，再扩展到前文找先行事件，区分形式匹配与真正的回指用法。",
+      "source": "wampler2021",
+      "locator": "摘要及正文 · PDF 1 起"
+    },
+    {
+      "id": "linguistics",
+      "kind": "语言学基础",
+      "title": "语言学研究哪些问题",
+      "tags": "语言学是什么 什么是语言学 语言学基础 语言学入门 语言学分支 普通语言学 理论语言学 general linguistics",
+      "text": "语言学研究语言的结构和使用。语音学考察发音和声音，音系学考察语音系统，形态学研究词的内部结构，句法学研究成分组合，语义学和语用学分别处理意义与语境。选题时先确定观测层次。例如研究褒贬态度，需要在词形计数之外检查上下文。",
+      "source": "essentials",
+      "locator": "第 1、3–8 章，延伸阅读"
+    },
+    {
+      "id": "bnc2014",
+      "kind": "语料库指南",
+      "title": "Spoken BNC2014 适合哪些问题",
+      "tags": "bnc2014 spoken bnc 2014 口语 英国英语 对话 转写 当代英式英语",
+      "text": "Spoken BNC2014 包含英国公众在 2012 至 2016 年间录制的会话转写。研究会话现象时要确认转写标记、说话人信息和录音单位。与经典 BNC 口语部分做历时比较前，先匹配互动类型与参与者特征，避免把采样差异解释成年代变化。",
+      "source": "bnc2014",
+      "locator": "Spoken component"
+    },
+    {
+      "id": "bcc",
+      "kind": "语料库指南",
+      "title": "北语 BCC 的频道怎么选",
+      "tags": "bcc 北京语言大学 北语 新闻 文学 古汉语 近代汉语 口语 多领域 汉语语料库",
+      "text": "北京语言大学 BCC 可按新闻、文学、口语、近代汉语、古汉语等频道检索。多领域频道另有平衡抽样设计。比较同一表达在新闻与文学中的使用时，分别保留检索式和限制条件，并核实各频道的可用分母，避免直接比较命中总数。",
+      "source": "bcc",
+      "locator": "帮助页第一节及检索说明"
+    },
+    {
+      "id": "clec",
+      "kind": "语料库指南",
+      "title": "中国学习者英语语料库 CLEC 与失误分析",
+      "tags": "clec 中国学习者英语语料库 学习者语料库 偏误分析 错误标注 失误分析 桂诗春 杨惠中 learner errors",
+      "text": "CLEC 可用于研究中国英语学习者的用词和语言失误。分析前核实所用版本、学习者分组和标注表，区分一次失误标记、出现错误的词和整篇作文三个单位。若比较分组，说明分母是总词次、作文数还是结构可出现的机会数，并抽查原句。",
+      "source": "clec",
+      "locator": "出版说明，另附失误分析建议"
+    },
+    {
+      "id": "icle",
+      "kind": "语料库指南",
+      "title": "ICLE 与不同母语背景的英语写作",
+      "tags": "icle 国际学习者英语语料库 二语习得 学习者写作 母语背景 跨母语 学习者语料库 learner corpus writing",
+      "text": "ICLE 第三版收录中高水平和高级英语学习者的作文，可用于比较不同母语背景学习者的英语写作。比较前检查题目、写作条件和学习阶段，明确每组纳入哪些作文。不能仅凭母语组之间的频率差断定发生了语言迁移。",
+      "source": "icle",
+      "locator": "ICLE online · Version 3"
+    },
+    {
+      "id": "ud",
+      "kind": "语料库指南",
+      "title": "何时需要 Universal Dependencies 树库",
+      "tags": "ud 依存句法 依存关系 树库 词性标注 形态特征 句法标注 依存树 pos dependency dependencies treebank universal",
+      "text": "如果研究的是某个动词带什么宾语，先判断是否需要明确的句法依存关系。UD 树库有词性、形态特征和依存关系标注，可以按关系筛选。逐个核实树库的版本、语言、标注来源及许可。当前工作台只做线性窗口计数，不能直接读取树库依存关系。",
+      "source": "ud",
+      "locator": "Short introduction · annotation and licensing"
+    },
+    {
+      "id": "glottolog",
+      "kind": "资源导航",
+      "title": "去哪里查小语种语法书和词典",
+      "tags": "glottolog langdoc glottocode 语言目录 书目数据库 语法书 词典 语系 文献检索 描写语言学",
+      "text": "Glottolog 把语言、方言和语系条目与描写语言学书目关联起来。先确认语言名称与 Glottocode，再按文献类型查语法书、词典或词表。书目用于定位原始研究。要核对具体语法判断，需继续查到原作中的有关章节。",
+      "source": "glottolog",
+      "locator": "Langdoc · Bibliography"
+    }
+  ]
+}

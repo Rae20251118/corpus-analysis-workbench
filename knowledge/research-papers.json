@@ -1,0 +1,57 @@
+{
+  "P16-1070": [
+    "Universal Dependencies for Learner English",
+    "Yevgeni Berzak et al. (2016)",
+    "f7c2f9f394d972be7497ea6bd3b25792a71fddf1f8d6fcfd113d3163688dc92c"
+  ],
+  "2022.gem-1.26": [
+    "On reporting scores and agreement for error annotation tasks",
+    "Maja Popović & Anja Belz (2022)",
+    "bdc11049215ab3907f9617d87232759e1a703c2dc2302b3f54ced47dad2d6c29"
+  ],
+  "2020.acl-main.365": [
+    "Analysing Lexical Semantic Change with Contextualised Word Representations",
+    "Mario Giulianelli & Marco Del Tredici & Raquel Fernández (2020)",
+    "1b94017bab913273d1fe487be190b9362e76dc50e2ebf982fcb4cfb107636aa1"
+  ],
+  "2020.acl-main.442": [
+    "Beyond Accuracy: Behavioral Testing of NLP Models with CheckList",
+    "Marco Tulio Ribeiro et al. (2020)",
+    "98d15d259acf15136feed5cd5d4921b60cf313704a629901d115fe910fdb00e1"
+  ],
+  "2023.findings-emnlp.231": [
+    "Can Word Sense Distribution Detect Semantic Changes of Words?",
+    "Xiaohang Tang et al. (2023)",
+    "18f2f59651706b59e96ee796b3a9957e9258b85f0201321781eeef392296beb9"
+  ],
+  "2021.emnlp-main.784": [
+    "Measuring Sentence-Level and Aspect-Level (Un)certainty in Science Communications",
+    "Jiaxin Pei & David Jurgens (2021)",
+    "9e44972c28ac46777aff3f7b565f59909848204dfcf5066ec4462fa7420ac750"
+  ],
+  "2021.humeval-1.15": [
+    "Interrater Disagreement Resolution: A Systematic Procedure to Reach Consensus in Annotation Tasks",
+    "Yvette Oortwijn & Thijs Ossenkoppele & Arianna Betti (2021)",
+    "f7d8c63d821464d61552a88a26f07b4abc9e3111a3a2735364d71ed643d48f5b"
+  ],
+  "2023.mwe-1.6": [
+    "PARSEME corpus release 1.3",
+    "Agata Savary et al. (2023)",
+    "cc13853a048d07407f5998748d58355d57496b0c492879975273045060f8e7d1"
+  ],
+  "2023.mwe-1.9": [
+    "Graph-based multi-layer querying in Parseme Corpora",
+    "Bruno Guillaume (2023)",
+    "df2b38a9291e4465b5b487803e0d8e58426f4a1e56cd97103c0225f70d4c3aa3"
+  ],
+  "W19-4001": [
+    "Crowdsourced Hedge Term Disambiguation",
+    "Morgan Ulinski & Julia Hirschberg (2019)",
+    "cb6dd498c72f42d1b984f70297e6194399838bbe89237b663f66f3921cb05360"
+  ],
+  "2023.nodalida-1.56": [
+    "Length Dependence of Vocabulary Richness",
+    "Niklas Zechner (2023)",
+    "8ca3781f85065a1d7e3fd678c5a13b367b17ab2167499eed59b9a9869d3e6c95"
+  ]
+}

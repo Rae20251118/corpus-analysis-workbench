@@ -1,0 +1,100 @@
+[
+  {
+    "id": "stefanowitsch2020",
+    "kind": "方法教材",
+    "title": "Corpus linguistics: A guide to the methodology",
+    "by": "Anatol Stefanowitsch (2020)",
+    "doi": "10.5281/zenodo.3735822",
+    "pdf": "https://zenodo.org/records/3735822/files/final.pdf?download=1",
+    "pages": [
+      17,
+      452
+    ],
+    "sha256": "c67246be40f0991a195b98abaaa51c083a247c5c325686c3421216b6e5b9b9ce",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "kroeger2022",
+    "kind": "基础教材",
+    "title": "Analyzing meaning: An introduction to semantics and pragmatics (3rd ed.)",
+    "by": "Paul R. Kroeger (2022)",
+    "doi": "10.5281/zenodo.6855854",
+    "pdf": "https://zenodo.org/records/6855854/files/359.pdf",
+    "pages": [
+      19,
+      464
+    ],
+    "sha256": "cfaf575e582cb022bcdb4e429f14257d4d8ce6f18e1a128182f1034aaf8a4a35",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "dror2018",
+    "kind": "研究论文",
+    "title": "The Hitchhiker’s Guide to Testing Statistical Significance in Natural Language Processing",
+    "by": "Rotem Dror, Gili Baumer, Segev Shlomov & Roi Reichart (2018)",
+    "doi": "10.18653/v1/P18-1128",
+    "pdf": "https://aclanthology.org/P18-1128.pdf",
+    "pages": [
+      1,
+      9
+    ],
+    "sha256": "e3b6e07cf7e404443e4b516db9b2a72c5d24a38285a9a6691ed2e3b01b02235b",
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "bhalla2019",
+    "kind": "研究论文",
+    "title": "Evaluation of automatic collocation extraction methods for language learning",
+    "by": "Vishal Bhalla & Klara Klimcikova (2019)",
+    "doi": "10.18653/v1/W19-4428",
+    "pdf": "https://aclanthology.org/W19-4428.pdf",
+    "pages": [
+      1,
+      9
+    ],
+    "sha256": "c0ed40a76c8703b900a38e75d499a471b6797658b4716343573c577a6c2c810a",
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "garcia2019",
+    "kind": "研究论文",
+    "title": "A comparison of statistical association measures for identifying dependency-based collocations in various languages",
+    "by": "Marcos Garcia, Marcos García Salido & Margarita Alonso-Ramos (2019)",
+    "doi": "10.18653/v1/W19-5107",
+    "pdf": "https://aclanthology.org/W19-5107.pdf",
+    "pages": [
+      1,
+      9
+    ],
+    "sha256": "f513ccbb1d43b8efe9311f987e662794370c76964db27b4ed2fbd39c6aa6f05a",
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "sauermann2018",
+    "kind": "研究论文",
+    "title": "Word order in German child language and child-directed speech: A corpus analysis on the ordering of double objects in the German middlefield",
+    "by": "Antje Sauermann & Barbara Höhle (2018)",
+    "doi": "10.5334/gjgl.281",
+    "pdf": "https://www.glossa-journal.org/article/5025/galley/12135/download/",
+    "pages": [
+      1,
+      25
+    ],
+    "sha256": "81c92dc3d74b57f499c7d7d57a54607219d82ef8d61c617eccdf7b5034e5b969",
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "wampler2021",
+    "kind": "研究论文",
+    "title": "Do thus: an investigation into anaphoric event reference",
+    "by": "Joshua Wampler (2021)",
+    "doi": "10.5334/gjgl.1297",
+    "pdf": "https://www.glossa-journal.org/article/5458/galley/11165/download/",
+    "pages": [
+      1,
+      21
+    ],
+    "sha256": "7ddaeca582a36ca908615f0bd3aa79c24a18e56bffc3787923edbc70e014cefa",
+    "license": "CC BY 4.0"
+  }
+]

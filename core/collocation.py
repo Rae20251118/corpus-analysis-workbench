@@ -232,10 +232,14 @@ def analyze_collocations(
     for node_position in node_positions:
         left_start = max(0, node_position - left_window)
         for position in range(left_start, node_position):
+            if "\f" in text[spans[position].end:spans[node_position].start]:
+                continue
             directional_counts[tokens[position]][0] += 1
 
         right_end = min(corpus_size, node_position + right_window + 1)
         for position in range(node_position + 1, right_end):
+            if "\f" in text[spans[node_position].end:spans[position].start]:
+                break
             directional_counts[tokens[position]][1] += 1
 
     raw_cooccurrences = sum(sum(counts) for counts in directional_counts.values())

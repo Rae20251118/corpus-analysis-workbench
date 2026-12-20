@@ -74,6 +74,10 @@ def kwic_search(
 
         left_start = max(0, index - window)
         right_end = min(len(spans), index + window + 1)
+        while left_start < index and "\f" in text[spans[left_start].end:span.start]:
+            left_start += 1
+        while right_end > index+1 and "\f" in text[span.end:spans[right_end-1].start]:
+            right_end -= 1
         rows.append(
             {
                 "match_index": len(rows) + 1,
