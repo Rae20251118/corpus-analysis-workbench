@@ -1,0 +1,12 @@
+# Normalize text files to LF in the repository and keep them cross-platform.
+* text=auto eol=lf
+
+# Keep binary assets byte-for-byte unchanged.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.xlsx binary
+*.doc binary
+*.docx binary
+*.pdf binary
