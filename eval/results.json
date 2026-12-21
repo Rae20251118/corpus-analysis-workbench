@@ -3,11 +3,11 @@
   "base_url": "https://api.deepseek.com",
   "metrics": {
     "cases": 18,
-    "first_try_structured_success": 0.7222,
-    "final_structured_success": 0.8333,
-    "tool_selection_accuracy": 0.7273,
-    "param_extraction_accuracy": 0.7692,
-    "task_completion_rate": 0.7273,
+    "first_try_structured_success": 1.0,
+    "final_structured_success": 1.0,
+    "tool_selection_accuracy": 1.0,
+    "param_extraction_accuracy": 1.0,
+    "task_completion_rate": 1.0,
     "clarification_accuracy": 1.0,
     "out_of_scope_accuracy": 1.0
   },
@@ -17,16 +17,19 @@
       "category": "single_tool",
       "question": "统计词频",
       "expect": "steps",
-      "ok": false,
-      "attempts": 2,
-      "tools_actual": [],
+      "ok": true,
+      "attempts": 1,
+      "tools_actual": [
+        "frequency"
+      ],
       "questions_actual": [],
       "unsupported_actual": [],
-      "tool_match": false,
+      "error": "",
+      "tool_match": true,
       "param_matched": [],
       "param_missed": [],
-      "executable": false,
-      "pass": false
+      "executable": true,
+      "pass": true
     },
     {
       "id": "S02",
@@ -40,6 +43,7 @@
       ],
       "questions_actual": [],
       "unsupported_actual": [],
+      "error": "",
       "tool_match": true,
       "param_matched": [
         "kwic.query",
@@ -61,6 +65,7 @@
       ],
       "questions_actual": [],
       "unsupported_actual": [],
+      "error": "",
       "tool_match": true,
       "param_matched": [
         "ngrams.n"
@@ -81,6 +86,7 @@
       ],
       "questions_actual": [],
       "unsupported_actual": [],
+      "error": "",
       "tool_match": true,
       "param_matched": [
         "collocations.query"
@@ -94,18 +100,21 @@
       "category": "single_tool",
       "question": "用参照语料提取关键词，最低频次 3",
       "expect": "steps",
-      "ok": false,
-      "attempts": 2,
-      "tools_actual": [],
+      "ok": true,
+      "attempts": 1,
+      "tools_actual": [
+        "keywords"
+      ],
       "questions_actual": [],
       "unsupported_actual": [],
-      "tool_match": false,
-      "param_matched": [],
-      "param_missed": [
+      "error": "",
+      "tool_match": true,
+      "param_matched": [
         "keywords.minimum"
       ],
-      "executable": false,
-      "pass": false
+      "param_missed": [],
+      "executable": true,
+      "pass": true
     },
     {
       "id": "S06",
@@ -119,6 +128,7 @@
       ],
       "questions_actual": [],
       "unsupported_actual": [],
+      "error": "",
       "tool_match": true,
       "param_matched": [],
       "param_missed": [],
@@ -131,12 +141,13 @@
       "question": "检索 carbon 的上下文，左右各 2 个词",
       "expect": "steps",
       "ok": true,
-      "attempts": 2,
+      "attempts": 1,
       "tools_actual": [
         "kwic"
       ],
       "questions_actual": [],
       "unsupported_actual": [],
+      "error": "",
       "tool_match": true,
       "param_matched": [
         "kwic.query",
@@ -158,6 +169,7 @@
       ],
       "questions_actual": [],
       "unsupported_actual": [],
+      "error": "",
       "tool_match": true,
       "param_matched": [
         "ngrams.n"
@@ -178,6 +190,7 @@
       ],
       "questions_actual": [],
       "unsupported_actual": [],
+      "error": "",
       "tool_match": true,
       "param_matched": [
         "kwic.query",
@@ -193,13 +206,14 @@
       "question": "找出 there be 构式，并按文件统计出现次数",
       "expect": "steps",
       "ok": true,
-      "attempts": 2,
+      "attempts": 1,
       "tools_actual": [
         "construction",
         "report"
       ],
       "questions_actual": [],
       "unsupported_actual": [],
+      "error": "",
       "tool_match": true,
       "param_matched": [
         "report.source"
@@ -213,19 +227,23 @@
       "category": "multi_tool",
       "question": "统计词频，并检索 climate 的上下文，左右各 3 个词",
       "expect": "steps",
-      "ok": false,
-      "attempts": 2,
-      "tools_actual": [],
+      "ok": true,
+      "attempts": 1,
+      "tools_actual": [
+        "frequency",
+        "kwic"
+      ],
       "questions_actual": [],
       "unsupported_actual": [],
-      "tool_match": false,
-      "param_matched": [],
-      "param_missed": [
+      "error": "",
+      "tool_match": true,
+      "param_matched": [
         "kwic.query",
         "kwic.window"
       ],
-      "executable": false,
-      "pass": false
+      "param_missed": [],
+      "executable": true,
+      "pass": true
     },
     {
       "id": "A01",
@@ -236,9 +254,11 @@
       "attempts": 1,
       "tools_actual": [],
       "questions_actual": [
-        "请说明你想分析的具体问题：是看词频与关键词、检索某词的上下文搭配、找特定构式，还是做引述来源与判断语气的逐句标注？另外请说明材料是否已导入本次项目以及对语言、参照库的要求。"
+        "你希望分析这份材料的哪个方面？例如：词频与关键词、某个词或词组的上下文（KWIC）、搭配、n 词串，或某个句型/构式的出现情况。",
+        "这份材料是什么语言、大致有多少句或多少词？是否已有可用的参照语料用于关键词对比？"
       ],
       "unsupported_actual": [],
+      "error": "",
       "pass": true
     },
     {
@@ -250,11 +270,10 @@
       "attempts": 1,
       "tools_actual": [],
       "questions_actual": [
-        "请先告诉我你要比较的两个具体词，并说明想比较哪方面，比如词频、搭配、语境用法，还是不同语境下的出现位置，我好据此设计检索步骤。"
+        "请告诉我你要比较的两个具体词，以及你手头有哪些语料（例如两个词各自出现的文本、语料库名称或文件）？"
       ],
-      "unsupported_actual": [
-        "other"
-      ],
+      "unsupported_actual": [],
+      "error": "",
       "pass": true
     },
     {
@@ -266,9 +285,10 @@
       "attempts": 1,
       "tools_actual": [],
       "questions_actual": [
-        "你要检索哪个词？请提供具体的词项，并说明是英文词还是中文词。"
+        "请告诉我你要检索的具体词项（例如某个英文单词或中文词语），我才能提取它的上下文。"
       ],
       "unsupported_actual": [],
+      "error": "",
       "pass": true
     },
     {
@@ -280,9 +300,10 @@
       "attempts": 1,
       "tools_actual": [],
       "questions_actual": [
-        "你希望分析哪个词或词项的搭配？请告诉我具体词语（例如某个动词、名词或形容词）。"
+        "请说明要分析哪个词或哪类词的搭配关系，以及使用哪份语料（目前未提供语料或参照库）。"
       ],
       "unsupported_actual": [],
+      "error": "",
       "pass": true
     },
     {
@@ -297,6 +318,7 @@
       "unsupported_actual": [
         "other"
       ],
+      "error": "",
       "pass": true
     },
     {
@@ -308,12 +330,12 @@
       "attempts": 1,
       "tools_actual": [],
       "questions_actual": [
-        "你希望查阅的语料是哪一种：已有本地语料文件，还是需要先就某篇论文的句子规划依存标注方案？",
-        "分析的关注点是整句依存树结构（如中心词与依存关系分布），还是某个具体语法关系（如主语、宾语、修饰关系）？"
+        "你希望分析哪一份语料，以及要考察哪些依存关系（例如主谓、动宾、定中）或哪些句法现象？"
       ],
       "unsupported_actual": [
         "other"
       ],
+      "error": "",
       "pass": true
     },
     {
@@ -324,10 +346,13 @@
       "ok": true,
       "attempts": 1,
       "tools_actual": [],
-      "questions_actual": [],
+      "questions_actual": [
+        "你希望预测的是哪一批文本中 climate 的使用频率（例如某期刊、某新闻语料库或你自己的语料），以及“使用频率”按每百万词还是每千句计算？"
+      ],
       "unsupported_actual": [
         "other"
       ],
+      "error": "",
       "pass": true
     }
   ]

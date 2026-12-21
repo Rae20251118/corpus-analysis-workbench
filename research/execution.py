@@ -112,7 +112,12 @@ def invoke_steps(reply, corpus, config, *, confirmed, reference="", enabled=TOOL
             if (step.tool in ("report","plot") and step.source not in enabled or
                     getattr(step, "program", None) and "metric" not in enabled):
                 raise ValueError("disabled")
-            result = tools[step.tool].invoke(step.model_dump(exclude={"tool"}))
+            args = step.model_dump(exclude={"tool"})
+            # `description` is an optional display-only field; the simple tools
+            # below do not accept it as an argument.
+            if step.tool in ("frequency", "kwic", "keywords", "ngrams", "collocations"):
+                args.pop("description", None)
+            result = tools[step.tool].invoke(args)
             outputs.append(result)
             available[step.tool] = result
         return outputs

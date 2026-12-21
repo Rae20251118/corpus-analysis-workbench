@@ -67,6 +67,7 @@ class ChatCompletions:
     local: bool = False
     json_mode: bool = True
     token_budget: int = 1600
+    temperature: float = 0.0
 
     def __post_init__(self):
         endpoint(self.base, self.local)
@@ -82,6 +83,7 @@ class ChatCompletions:
         body = {
             "model": self.model, "messages": messages, "stream": False,
             "max_tokens": max_tokens or self.token_budget,
+            "temperature": self.temperature,
         }
         if self.json_mode:
             body["response_format"] = {"type": "json_object"}

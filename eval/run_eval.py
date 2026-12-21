@@ -201,12 +201,15 @@ def build_report(metrics: dict, rows: list[dict], det: dict, model_id: str, base
         "M02": "模型在 `frequency` 与 `kwic` 两个步骤上都附加了 `description` 字段，严格 schema 拒绝后，修正重试仍未通过。",
     }
     failed = [r for r in rows if not r["pass"]]
-    lines.append(f"本次共 {len(failed)} 条用例未通过。经逐条复核模型原始返回，根因如下：")
-    lines.append("")
-    lines.append("| ID | 问题 | 根因 |")
-    lines.append("| --- | --- | --- |")
-    for r in failed:
-        lines.append(f"| {r['id']} | {r['question']} | {badcase_notes.get(r['id'], r.get('error') or '未单独复核')} |")
+    if not failed:
+        lines.append(f"本次 {len(rows)} 条用例全部通过，无失败案例。")
+    else:
+        lines.append(f"本次共 {len(failed)} 条用例未通过。经逐条复核模型原始返回，根因如下：")
+        lines.append("")
+        lines.append("| ID | 问题 | 根因 |")
+        lines.append("| --- | --- | --- |")
+        for r in failed:
+            lines.append(f"| {r['id']} | {r['question']} | {badcase_notes.get(r['id'], r.get('error') or '未单独复核')} |")
     lines.append("")
 
     lines.append("## 三、确定性统计真实数据（无模型参与）")

@@ -20,11 +20,13 @@ class Strict(BaseModel):
 
 class Frequency(Strict):
     tool: Literal["frequency"]
+    description: str = Field(default="", max_length=350)
 
 
 class Keywords(Strict):
     tool: Literal["keywords"]
     minimum: int = Field(ge=1, le=1000000)
+    description: str = Field(default="", max_length=350)
 
 
 Token = Annotated[str, Field(min_length=1, max_length=100, pattern=r"^[a-zA-Z0-9'’\-]+$")]
@@ -34,11 +36,13 @@ class Kwic(Strict):
     tool: Literal["kwic"]
     query: Token
     window: int = Field(ge=0, le=50)
+    description: str = Field(default="", max_length=350)
 
 
 class Ngrams(Strict):
     tool: Literal["ngrams"]
     n: int = Field(ge=1, le=3)
+    description: str = Field(default="", max_length=350)
 
 
 class Collocations(Strict):
@@ -48,6 +52,7 @@ class Collocations(Strict):
     right: int = Field(ge=0, le=10)
     minimum: int = Field(ge=1, le=1000000)
     sort: Literal["MI", "TScore", "LogDice", "FreqLR", "FreqL", "FreqR"]
+    description: str = Field(default="", max_length=350)
 
     @model_validator(mode="after")
     def check_window(self):
@@ -384,11 +389,13 @@ measure 可以是 length（篇幅）、word_length、ttr 或 compare（两组比
                 reply.unsupported = ["keywords"]
                 reply.steps = []
             return reply
-        except (ValidationError, ValueError):
+        except (ValidationError, ValueError) as exc:
             if attempt:
                 break
+            detail = " ".join(str(exc).split())[:600]
             messages.append({"role": "user", "content":
-                "检查上次格式、来源和参数。构式或句型任务必须使用 construction。请用所给来源编号，按示例字段重新生成。"})
+                "上次回复未通过校验，原因：" + detail +
+                "。请据此修正字段、来源或参数，重新生成一个合法 JSON 对象。"})
     raise AssistantError("两次回复均未通过结构、参数或出处校验。只显示本地证据，未执行工具。")
 
 
