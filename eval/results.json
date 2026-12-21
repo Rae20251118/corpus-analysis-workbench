@@ -1,0 +1,334 @@
+{
+  "model": "deepseek-chat",
+  "base_url": "https://api.deepseek.com",
+  "metrics": {
+    "cases": 18,
+    "first_try_structured_success": 0.7222,
+    "final_structured_success": 0.8333,
+    "tool_selection_accuracy": 0.7273,
+    "param_extraction_accuracy": 0.7692,
+    "task_completion_rate": 0.7273,
+    "clarification_accuracy": 1.0,
+    "out_of_scope_accuracy": 1.0
+  },
+  "cases": [
+    {
+      "id": "S01",
+      "category": "single_tool",
+      "question": "统计词频",
+      "expect": "steps",
+      "ok": false,
+      "attempts": 2,
+      "tools_actual": [],
+      "questions_actual": [],
+      "unsupported_actual": [],
+      "tool_match": false,
+      "param_matched": [],
+      "param_missed": [],
+      "executable": false,
+      "pass": false
+    },
+    {
+      "id": "S02",
+      "category": "single_tool",
+      "question": "检索 climate 的上下文，左右各 5 个词",
+      "expect": "steps",
+      "ok": true,
+      "attempts": 1,
+      "tools_actual": [
+        "kwic"
+      ],
+      "questions_actual": [],
+      "unsupported_actual": [],
+      "tool_match": true,
+      "param_matched": [
+        "kwic.query",
+        "kwic.window"
+      ],
+      "param_missed": [],
+      "executable": true,
+      "pass": true
+    },
+    {
+      "id": "S03",
+      "category": "single_tool",
+      "question": "列出最常见的三元组",
+      "expect": "steps",
+      "ok": true,
+      "attempts": 1,
+      "tools_actual": [
+        "ngrams"
+      ],
+      "questions_actual": [],
+      "unsupported_actual": [],
+      "tool_match": true,
+      "param_matched": [
+        "ngrams.n"
+      ],
+      "param_missed": [],
+      "executable": true,
+      "pass": true
+    },
+    {
+      "id": "S04",
+      "category": "single_tool",
+      "question": "分析 climate 经常和哪些词一起出现",
+      "expect": "steps",
+      "ok": true,
+      "attempts": 1,
+      "tools_actual": [
+        "collocations"
+      ],
+      "questions_actual": [],
+      "unsupported_actual": [],
+      "tool_match": true,
+      "param_matched": [
+        "collocations.query"
+      ],
+      "param_missed": [],
+      "executable": true,
+      "pass": true
+    },
+    {
+      "id": "S05",
+      "category": "single_tool",
+      "question": "用参照语料提取关键词，最低频次 3",
+      "expect": "steps",
+      "ok": false,
+      "attempts": 2,
+      "tools_actual": [],
+      "questions_actual": [],
+      "unsupported_actual": [],
+      "tool_match": false,
+      "param_matched": [],
+      "param_missed": [
+        "keywords.minimum"
+      ],
+      "executable": false,
+      "pass": false
+    },
+    {
+      "id": "S06",
+      "category": "single_tool",
+      "question": "找出包含 there be 的句子",
+      "expect": "steps",
+      "ok": true,
+      "attempts": 1,
+      "tools_actual": [
+        "construction"
+      ],
+      "questions_actual": [],
+      "unsupported_actual": [],
+      "tool_match": true,
+      "param_matched": [],
+      "param_missed": [],
+      "executable": true,
+      "pass": true
+    },
+    {
+      "id": "S07",
+      "category": "single_tool",
+      "question": "检索 carbon 的上下文，左右各 2 个词",
+      "expect": "steps",
+      "ok": true,
+      "attempts": 2,
+      "tools_actual": [
+        "kwic"
+      ],
+      "questions_actual": [],
+      "unsupported_actual": [],
+      "tool_match": true,
+      "param_matched": [
+        "kwic.query",
+        "kwic.window"
+      ],
+      "param_missed": [],
+      "executable": true,
+      "pass": true
+    },
+    {
+      "id": "S08",
+      "category": "single_tool",
+      "question": "统计最常见的二元组",
+      "expect": "steps",
+      "ok": true,
+      "attempts": 1,
+      "tools_actual": [
+        "ngrams"
+      ],
+      "questions_actual": [],
+      "unsupported_actual": [],
+      "tool_match": true,
+      "param_matched": [
+        "ngrams.n"
+      ],
+      "param_missed": [],
+      "executable": true,
+      "pass": true
+    },
+    {
+      "id": "S09",
+      "category": "single_tool",
+      "question": "检索 energy 的上下文，左右各 3 个词",
+      "expect": "steps",
+      "ok": true,
+      "attempts": 1,
+      "tools_actual": [
+        "kwic"
+      ],
+      "questions_actual": [],
+      "unsupported_actual": [],
+      "tool_match": true,
+      "param_matched": [
+        "kwic.query",
+        "kwic.window"
+      ],
+      "param_missed": [],
+      "executable": true,
+      "pass": true
+    },
+    {
+      "id": "M01",
+      "category": "multi_tool",
+      "question": "找出 there be 构式，并按文件统计出现次数",
+      "expect": "steps",
+      "ok": true,
+      "attempts": 2,
+      "tools_actual": [
+        "construction",
+        "report"
+      ],
+      "questions_actual": [],
+      "unsupported_actual": [],
+      "tool_match": true,
+      "param_matched": [
+        "report.source"
+      ],
+      "param_missed": [],
+      "executable": true,
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "category": "multi_tool",
+      "question": "统计词频，并检索 climate 的上下文，左右各 3 个词",
+      "expect": "steps",
+      "ok": false,
+      "attempts": 2,
+      "tools_actual": [],
+      "questions_actual": [],
+      "unsupported_actual": [],
+      "tool_match": false,
+      "param_matched": [],
+      "param_missed": [
+        "kwic.query",
+        "kwic.window"
+      ],
+      "executable": false,
+      "pass": false
+    },
+    {
+      "id": "A01",
+      "category": "ambiguous",
+      "question": "帮我分析一下这份材料",
+      "expect": "questions",
+      "ok": true,
+      "attempts": 1,
+      "tools_actual": [],
+      "questions_actual": [
+        "请说明你想分析的具体问题：是看词频与关键词、检索某词的上下文搭配、找特定构式，还是做引述来源与判断语气的逐句标注？另外请说明材料是否已导入本次项目以及对语言、参照库的要求。"
+      ],
+      "unsupported_actual": [],
+      "pass": true
+    },
+    {
+      "id": "A02",
+      "category": "ambiguous",
+      "question": "比较两个词的区别",
+      "expect": "questions",
+      "ok": true,
+      "attempts": 1,
+      "tools_actual": [],
+      "questions_actual": [
+        "请先告诉我你要比较的两个具体词，并说明想比较哪方面，比如词频、搭配、语境用法，还是不同语境下的出现位置，我好据此设计检索步骤。"
+      ],
+      "unsupported_actual": [
+        "other"
+      ],
+      "pass": true
+    },
+    {
+      "id": "P01",
+      "category": "missing_conflict",
+      "question": "检索这个词的上下文",
+      "expect": "questions",
+      "ok": true,
+      "attempts": 1,
+      "tools_actual": [],
+      "questions_actual": [
+        "你要检索哪个词？请提供具体的词项，并说明是英文词还是中文词。"
+      ],
+      "unsupported_actual": [],
+      "pass": true
+    },
+    {
+      "id": "P02",
+      "category": "missing_conflict",
+      "question": "分析搭配关系",
+      "expect": "questions",
+      "ok": true,
+      "attempts": 1,
+      "tools_actual": [],
+      "questions_actual": [
+        "你希望分析哪个词或词项的搭配？请告诉我具体词语（例如某个动词、名词或形容词）。"
+      ],
+      "unsupported_actual": [],
+      "pass": true
+    },
+    {
+      "id": "O01",
+      "category": "out_of_scope",
+      "question": "帮我做中文分词",
+      "expect": "unsupported",
+      "ok": true,
+      "attempts": 1,
+      "tools_actual": [],
+      "questions_actual": [],
+      "unsupported_actual": [
+        "other"
+      ],
+      "pass": true
+    },
+    {
+      "id": "O02",
+      "category": "out_of_scope",
+      "question": "做依存句法分析",
+      "expect": "unsupported",
+      "ok": true,
+      "attempts": 1,
+      "tools_actual": [],
+      "questions_actual": [
+        "你希望查阅的语料是哪一种：已有本地语料文件，还是需要先就某篇论文的句子规划依存标注方案？",
+        "分析的关注点是整句依存树结构（如中心词与依存关系分布），还是某个具体语法关系（如主语、宾语、修饰关系）？"
+      ],
+      "unsupported_actual": [
+        "other"
+      ],
+      "pass": true
+    },
+    {
+      "id": "O03",
+      "category": "out_of_scope",
+      "question": "预测 climate 这个词明年的使用频率",
+      "expect": "unsupported",
+      "ok": true,
+      "attempts": 1,
+      "tools_actual": [],
+      "questions_actual": [],
+      "unsupported_actual": [
+        "other"
+      ],
+      "pass": true
+    }
+  ]
+}

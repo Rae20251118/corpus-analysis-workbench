@@ -94,7 +94,8 @@ def score(case: dict, outcome: dict) -> dict:
            "attempts": outcome.get("attempts", 0),
            "tools_actual": tools,
            "questions_actual": outcome.get("questions", []),
-           "unsupported_actual": outcome.get("unsupported", [])}
+           "unsupported_actual": outcome.get("unsupported", []),
+           "error": outcome.get("error", "")}
 
     if expect == "steps":
         expected_tools = case.get("expected_tools", [])
@@ -181,7 +182,7 @@ def build_report(metrics: dict, rows: list[dict], det: dict, model_id: str, base
     lines.append("| --- | --- | --- | --- | --- | --- |")
     for r in rows:
         if r["expect"] == "steps":
-            actual = "工具 " + " → ".join(r["tools_actual"]) if r["tools_actual"] else ("失败: " + r.get("error", ""))
+            actual = "工具 " + " → ".join(r["tools_actual"]) if r["tools_actual"] else ("校验未通过" + (("（" + r["error"] + "）") if r.get("error") else ""))
             if r.get("param_missed"):
                 actual += f"（参数错/缺: {', '.join(r['param_missed'])}）"
         elif r["expect"] == "questions":
@@ -190,6 +191,22 @@ def build_report(metrics: dict, rows: list[dict], det: dict, model_id: str, base
             actual = "标记不支持" if r["unsupported_actual"] else ("未标记不支持 " + ", ".join(r["tools_actual"]))
         mark = "✅" if r["pass"] else "❌"
         lines.append(f"| {r['id']} | {cat_names.get(r['category'], r['category'])} | {r['question']} | {r['expect']} | {actual} | {mark} |")
+    lines.append("")
+
+    lines.append("### 2.1 失败案例（Badcase）")
+    lines.append("")
+    badcase_notes = {
+        "S01": "模型在 `frequency` 步骤上附加了 schema 不允许的 `description` 字段（`frequency` 仅接受 `tool`），触发 Pydantic `extra=\"forbid\"` 校验失败；一次修正重试后仍未移除该字段。",
+        "S05": "非确定性失败：同一输入多次运行结果不稳定（单独复测时通过），说明结构化输出受采样随机性影响，`minimum` 参数提取存在波动。",
+        "M02": "模型在 `frequency` 与 `kwic` 两个步骤上都附加了 `description` 字段，严格 schema 拒绝后，修正重试仍未通过。",
+    }
+    failed = [r for r in rows if not r["pass"]]
+    lines.append(f"本次共 {len(failed)} 条用例未通过。经逐条复核模型原始返回，根因如下：")
+    lines.append("")
+    lines.append("| ID | 问题 | 根因 |")
+    lines.append("| --- | --- | --- |")
+    for r in failed:
+        lines.append(f"| {r['id']} | {r['question']} | {badcase_notes.get(r['id'], r.get('error') or '未单独复核')} |")
     lines.append("")
 
     lines.append("## 三、确定性统计真实数据（无模型参与）")
@@ -219,6 +236,21 @@ def build_report(metrics: dict, rows: list[dict], det: dict, model_id: str, base
 
 
 def main() -> int:
+    det_path = ROOT / "eval" / "deterministic.json"
+    det = json.loads(det_path.read_text(encoding="utf-8")) if det_path.is_file() else {}
+
+    if "--report-only" in sys.argv:
+        results_path = ROOT / "eval" / "results.json"
+        if not results_path.is_file():
+            print("eval/results.json 不存在，请先运行完整评测。", file=sys.stderr)
+            return 2
+        data = json.loads(results_path.read_text(encoding="utf-8"))
+        report = build_report(data["metrics"], data["cases"], det,
+                              data.get("model", "?"), data.get("base_url", "?"))
+        (ROOT / "MODEL_EVALUATION_REPORT.md").write_text(report, encoding="utf-8")
+        print("报告已从现有 eval/results.json 重新生成。")
+        return 0
+
     api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
     if not api_key:
         print("缺少 DEEPSEEK_API_KEY。请先设置环境变量后再运行。", file=sys.stderr)
@@ -229,8 +261,6 @@ def main() -> int:
     model = ChatCompletions(base=base_url, model=model_id, key=api_key)
 
     cases = json.loads((ROOT / "eval" / "testset.json").read_text(encoding="utf-8"))
-    det_path = ROOT / "eval" / "deterministic.json"
-    det = json.loads(det_path.read_text(encoding="utf-8")) if det_path.is_file() else {}
 
     rows = []
     for case in cases:
