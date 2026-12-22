@@ -8,7 +8,7 @@
 
 > A local-first, reproducible corpus analysis workbench for linguistic research.
 
-**在线 Demo**：部署方法见 [docs/deployment.md](docs/deployment.md)，本地体验见下方 [Run](#run)。
+**在线 Demo**：[corpus-analysis-workbench.streamlit.app](https://corpus-analysis-workbench-4if2rdy4yiarc74utsvxou.streamlit.app/)（部署方法见 [docs/deployment.md](docs/deployment.md)）
 **中文使用说明**：[docs/research-assistant.md](docs/research-assistant.md)　·　**模型评测报告**：[MODEL_EVALUATION_REPORT.md](MODEL_EVALUATION_REPORT.md)
 
 ## Overview
