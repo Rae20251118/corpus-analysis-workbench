@@ -1,8 +1,4 @@
 -r requirements.txt
-# OCR (scans/images) and the offline semantic/vector index. Optional extras
-# on top of the core requirements; the online demo and the test suite do not
-# need them because both features lazy-import and degrade gracefully.
-rapidocr>=3.10.1,<4
-onnxruntime>=1.23,<2
-tokenizers>=0.21,<1
-chromadb>=1.4,<2
+# OCR (scans/images) and the offline BGE-M3/Chroma semantic index are part of
+# requirements.txt now so the online demo has them too. This file is kept as a
+# compatibility alias for older notes.

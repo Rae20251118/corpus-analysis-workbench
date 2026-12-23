@@ -13,3 +13,8 @@ olefile>=0.47,<1
 charset-normalizer>=3.4,<4
 nltk>=3.9.2,<4
 quickjs-ng==0.18.0.2
+# OCR (scans/images) and the offline BGE-M3/Chroma semantic index.
+rapidocr>=3.10.1,<4
+onnxruntime>=1.23,<2
+tokenizers>=0.21,<1
+chromadb>=1.4,<2

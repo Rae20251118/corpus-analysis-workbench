@@ -2,13 +2,13 @@
 
 `v0.1.0-alpha` · CorpusPilot research assistant preview
 
-[![tests](https://github.com/Rae20251118/corpus-analysis-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/Rae20251118/corpus-analysis-workbench/actions)
+[![tests](https://github.com/RaeLin2121/CorpusPilot/actions/workflows/ci.yml/badge.svg)](https://github.com/RaeLin2121/CorpusPilot/actions)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![python: 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 
 > A local-first, reproducible corpus analysis workbench for linguistic research.
 
-**在线 Demo**：[corpus-analysis-workbench.streamlit.app](https://corpus-analysis-workbench-4if2rdy4yiarc74utsvxou.streamlit.app/)（部署方法见 [docs/deployment.md](docs/deployment.md)）
+**在线 Demo**：[corpuspilot.streamlit.app](https://corpuspilot.streamlit.app/)（部署方法见 [docs/deployment.md](docs/deployment.md)）
 **中文使用说明**：[docs/research-assistant.md](docs/research-assistant.md)　·　**模型评测报告**：[MODEL_EVALUATION_REPORT.md](MODEL_EVALUATION_REPORT.md)
 
 ## Overview
@@ -53,8 +53,8 @@ A project holds one target and an optional reference corpus. The dashboard, corp
 Use Python 3.10 or newer. From a clean checkout:
 
 ```bash
-git clone https://github.com/Rae20251118/corpus-analysis-workbench.git
-cd corpus-analysis-workbench
+git clone https://github.com/RaeLin2121/CorpusPilot.git
+cd CorpusPilot
 python -m venv .venv
 ```
 
@@ -70,20 +70,22 @@ Activate the virtual environment:
 source .venv/bin/activate
 ```
 
-Install the core dependencies (statistics, frequency, KWIC, n-grams, collocations,
-keywords, annotation and the local research assistant):
+Install the dependencies (including OCR for scans/images and the offline
+BGE-M3/Chroma semantic retrieval):
 
 ```bash
 python -m pip install -r requirements.txt
-python -m research.language_data
 ```
 
-The core install is enough for the online demo and the full test suite. Add OCR
-(scans/images) and the offline semantic/vector index only when you need them:
+The repository ships the prebuilt semantic index (passages, Chroma collection and
+tagger data), so OCR and vector retrieval work out of the box. The ignored
+~570 MB BGE-M3 weights are downloaded on first run, or explicitly:
 
 ```bash
-python -m pip install -r requirements-rag.txt
+python -m research.build --download --vectors --low-memory
 ```
+
+`requirements-rag.txt` remains as a compatibility alias.
 
 Local corpus analysis and the packaged method notes work without an account or an API key.
 To build the optional PDF, semantic and bibliography indexes, follow the [research assistant guide](docs/research-assistant.md).
@@ -285,8 +287,9 @@ No roadmap item has a promised release date.
 ## Project Structure
 
 ```text
-corpus-analysis-workbench/
+CorpusPilot/
 ├── app.py
+├── .corpuspilot/      # prebuilt semantic index and tagger data (model downloaded on first run)
 ├── research/          # provider boundary, planning, local tools and retrieval
 ├── knowledge/         # editorial notes and pinned publication metadata
 ├── docs/

@@ -44,6 +44,14 @@ Desktop.ini
 *.xls
 *.xlsm
 
-# Local research library (PDFs, indexes and private paths)
-.corpuspilot/
+# Local research library (PDFs, private paths and the large embedding model)
+.corpuspilot/*
 .corpuspilot-path
+# The prebuilt semantic index ships with the repository so the online demo
+# has OCR and BGE-M3 retrieval without rebuilding it. The 570 MB BGE-M3 model
+# is downloaded on first run instead of being stored in Git.
+!.corpuspilot/passages.json
+!.corpuspilot/vectors.ready
+!.corpuspilot/chroma/
+!.corpuspilot/fieldwork/
+!.corpuspilot/nltk/
