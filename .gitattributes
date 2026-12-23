@@ -10,3 +10,9 @@
 *.doc binary
 *.docx binary
 *.pdf binary
+# Semantic index data (Chroma SQLite/HNSW, numpy archives, ONNX models)
+*.bin binary
+*.sqlite3 binary
+*.npz binary
+*.npy binary
+*.onnx binary
